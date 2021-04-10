@@ -7,6 +7,12 @@
   font-family: "Rubik";
   src: url("../fonts/Rubik-VariableFont_wght.ttf");
 }
+}
+
+@font-face {
+  font-family: "Nevrada";
+  src: url("../fonts/AL_Nevrada_Personal_Use_Only.ttf");
+}
 
 body , html {
   margin: 0px;
@@ -99,4 +105,77 @@ section.index {
   background-size: cover;
   margin: 0;
   padding: 0;
+
+  display: flex;
+  flex-align: center;
+  justify-content:center;
+  flex-direction: row;
 }
+
+section.index > .hero {
+  width: 75vw;
+  margin-top: 20vh;
+}
+section.index > .hero h1 {
+  font-family: "Nevrada";
+  font-size: 116px;
+  color: #ffffff;
+  line-height: 115px;
+  margin: 0px;
+  padding: 0px;
+  z-index: 2;
+}
+section.index > .hero h4 {
+  font-family: "Rubik";
+  font-size: 20px;
+  color: rgba(255,255,255, 0.5);
+  text-transform: uppercase;
+  margin: 0px;
+  padding: 0px;
+}
+
+section.index > .hero h1 u{
+  margin-top: 6px;
+  text-decoration-color: #faab4b;
+  text-decoration-thickness: 4px;
+}
+
+section.index > .hero p {
+  font-family: "Rubik";
+  font-size: 20px;
+  color: #ffffff;
+  width:50%;
+  line-height: 40px ; 
+  z-index: 1;
+  background-color: rgba(19,53,83, 0.8);
+  padding: 70px 40px;
+  border-radius: 0 0 150px 0;
+}
+
+section.index > .hero .more {
+  padding: 10px 20px;
+  font-family: "Rubik";
+  font-weight: thin;
+  color: #ffffff;
+  letter-spacing: 250;
+  text-transform: uppercase;
+  border: 4px solid #faab4b;
+  decoration: none;
+  transition: all 0.2s ease-in;
+  background-color: rgba(250,171,75,0.99);
+  margin-top: -30px;
+}
+section.index > .hero .more:hover {
+  color: #ffffff;
+  background-color: rgba(250,171,75,0.0);
+}
+
+/* section.index > .hero p:before {
+  content: "";
+  background-color: rgba(19,53,83, 0.8);
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: absolute;
+  z-index:1;
+} */
