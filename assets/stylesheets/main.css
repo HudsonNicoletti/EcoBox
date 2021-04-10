@@ -276,6 +276,9 @@ section.tabs .container .contents li {
 
 section.tabs .container .contents li.active {
   display: flex;
+
+  animation: fadeIn; /* referring directly to the animation's @keyframe declaration */
+  animation-duration: 2s; /* don't forget to set a duration! */
 }
 
 section.tabs .container .contents li .item {
@@ -288,7 +291,7 @@ section.tabs .container .contents li .item {
 }
 
 section.tabs .container .contents li iframe {
-  width: 50%;  
+  width: 50%;
 }
 
 section.tabs .container .contents li .item h3{
