@@ -78,6 +78,7 @@ nav ul li.active {
 
 nav ul li:hover {
   border-bottom: 4px solid #faab4b;
+  cursor: pointer;
 }
 
 nav a.cta {
@@ -92,10 +93,12 @@ nav a.cta {
   decoration: none;
   transition: all 0.2s ease-in;
   background-color: rgba(250,171,75,0.0);
+  text-decoration: none;
 }
 
 nav a.cta:hover {
   background-color: rgba(250,171,75,0.9);
+  cursor: pointer;
 }
 
 section.index {
@@ -124,6 +127,9 @@ section.index > .hero h1 {
   margin: 0px;
   padding: 0px;
   z-index: 2;
+
+  animation: fadeInLeft; /* referring directly to the animation's @keyframe declaration */
+  animation-duration: 2s; /* don't forget to set a duration! */
 }
 section.index > .hero h4 {
   font-family: "Rubik";
@@ -132,6 +138,9 @@ section.index > .hero h4 {
   text-transform: uppercase;
   margin: 0px;
   padding: 0px;
+
+  animation: fadeInLeft; /* referring directly to the animation's @keyframe declaration */
+  animation-duration: 2s; /* don't forget to set a duration! */
 }
 
 section.index > .hero h1 u{
@@ -145,11 +154,14 @@ section.index > .hero p {
   font-size: 20px;
   color: #ffffff;
   width:50%;
-  line-height: 40px ; 
+  line-height: 40px ;
   z-index: 1;
   background-color: rgba(19,53,83, 0.8);
   padding: 70px 40px;
   border-radius: 0 0 150px 0;
+  position: relative;
+  animation: fadeInLeft; /* referring directly to the animation's @keyframe declaration */
+  animation-duration: 2s; /* don't forget to set a duration! */
 }
 
 section.index > .hero .more {
@@ -163,11 +175,18 @@ section.index > .hero .more {
   decoration: none;
   transition: all 0.2s ease-in;
   background-color: rgba(250,171,75,0.99);
-  margin-top: -30px;
+  position: absolute;
+  left: 25px;
+  bottom: -20px;
+  text-decoration: none;
+
+  animation: slideInLeft; /* referring directly to the animation's @keyframe declaration */
+  animation-duration: 2s; /* don't forget to set a duration! */
 }
 section.index > .hero .more:hover {
   color: #ffffff;
   background-color: rgba(250,171,75,0.0);
+  cursor: pointer;
 }
 
 /* section.index > .hero p:before {
