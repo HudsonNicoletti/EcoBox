@@ -33,10 +33,16 @@ nav {
   align-items: center;
   justify-content: space-around;
   flex-direction: row;
+  transition: all 0.2s ease-in;
+  z-index: 5;
+
+  animation: slideInDown; /* referring directly to the animation's @keyframe declaration */
+  animation-duration: 1s; /* don't forget to set a duration! */
 }
 
 nav.active {
-  background: rgba(44, 74, 111, 0.9);
+  background: rgba(44, 74, 111, 1.0);
+  position: fixed;
 }
 
 nav > .logo {
@@ -105,6 +111,8 @@ section.index {
   width: 100vw;
   height: 100vh;
   background: linear-gradient(to right, rgba(44,74,111,0.75), rgba(44,74,111,0.75)), url(../images/parallax-foto.jpg) no-repeat top center ;
+  background-attachment: fixed;
+  background-position: center;
   background-size: cover;
   margin: 0;
   padding: 0;
@@ -189,12 +197,110 @@ section.index > .hero .more:hover {
   cursor: pointer;
 }
 
-/* section.index > .hero p:before {
-  content: "";
-  background-color: rgba(19,53,83, 0.8);
+
+section.tabs {
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+section.tabs .container {
+    width: 75vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+section.tabs .container .titles {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    list-style: none;
+    width: 100%;
+    margin: -20px 0px 0px 0px;
+    padding: 0px;
+}
+section.tabs .container .titles li {
+  padding: 6px;
+  font-family: "Rubik";
+  font-weight: regular;
+  color: #ffffff;
+  letter-spacing: 250;
+  text-transform: uppercase;
+  padding: 40px 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  margin: 0 10px;
+  transition: all 0.2s ease-in;
+  background: #faab4b;
+  width: 25%;
+  cursor: pointer;
+}
+
+section.tabs .container .titles li.active {
+  background: #fa9435;
+  transform: scale(1.1);
+}
+
+section.tabs .container .titles li:hover {
+  background: #fa9435;
+}
+}
+
+section.tabs .container .contents {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    list-style: none;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+section.tabs .container .contents li {
+  padding: 6px;
+  font-family: "Rubik";
+  font-weight: regular;
+  letter-spacing: 250;
+  text-transform: uppercase;
+  padding: 40px 0;
+  display: none;
+  flex-direction: row;
+  justify-content: space-around;
+  margin: 0 10px;
+  transition: all 0.2s ease-in;
   width: 100%;
-  height: 100%;
-  display: block;
-  position: absolute;
-  z-index:1;
-} */
+}
+
+section.tabs .container .contents li.active {
+  display: flex;
+}
+
+section.tabs .container .contents li .item {
+  width: 33.3%;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content:center;
+  flex-direction: column;
+}
+
+section.tabs .container .contents li iframe {
+  width: 50%;  
+}
+
+section.tabs .container .contents li .item h3{
+  font-family: "Rubik";
+  font-weight: bold;
+  color: #5c5c5c;
+  border-bottom: 2px solid #faab4b;
+  width: 55%;
+}
+
+section.tabs .container .contents li .item p{
+  font-family: "Rubik";
+  font-weight: light;
+  color: #5c5c5c;
+}
