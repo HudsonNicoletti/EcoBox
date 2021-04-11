@@ -514,7 +514,7 @@ section.installation .container .pane.descriptions .description.des-6 {
 section.instagram {
   width: 100vw;
   background-color: #ffffff;
-  padding: 35px 0;
+  padding: 35px 0 0 0;
 
   display: flex;
   align-items: center;
@@ -553,9 +553,138 @@ section.instagram .feed {
   flex-direction: row;
   position: relative;
   flex-wrap: wrap;
-  padding: 15px 0;
+  padding: 15px 0 0 0;
 }
 section.instagram .feed img{
   width: 25%;
   height: 350px;
+}
+
+section.clients {
+  width: 100vw;
+  background: linear-gradient(to right, rgba(255,255,255,0.85), rgba(255,255,255,0.85)), url(../images/paineis.jpg) no-repeat top center ;
+  background-attachment: fixed;
+  background-position: bottom;
+  background-size: cover;
+  padding: 35px 0 0 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+}
+
+section.clients h1 {
+  font-family: "Nevrada";
+  font-size: 46px;
+  color: #5c5c5c;
+  margin: 0px;
+  padding: 5px;
+  display: block;
+  text-align: center;
+}
+
+section.clients h3 {
+  font-family: "Rubik";
+  font-size: 16px;
+  font-weight: 100;
+  color: #5c5c5c;
+  margin: 0px;
+  padding: 5px;
+  display: block;
+  text-align: center;
+}
+
+section.clients .spacer {
+  width: 150px;
+  height: 6px;
+  background-color: #faab4b;
+  margin: 10px 0;
+}
+
+section.clients .texts {
+  text-align: center;
+  padding: 30px 0;
+  width: 75vw;
+}
+section.clients .texts .text{
+  display: none;
+  font-family: "Rubik";
+  font-size: 40px;
+  font-weight: 200;
+  color: #5c5c5c;
+}
+section.clients .texts .text.active{
+  display: block;
+}
+
+section.clients .clients {
+  background-color: #e9e9e9;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  position: relative;
+  margin-top: 20px;
+  padding: 0 0 100px 0;
+  height: 100px;
+}
+
+section.clients .clients .client{
+  width: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  cursor: pointer;
+}
+
+section.clients .clients .client.active .image , section.clients .clients .client:hover .image {
+   width: 150px;
+   height: 75px; /* as the half of the width */
+   border-top-left-radius: 81px;  /* 100px of height + 10px of border */
+   border-top-right-radius: 81px; /* 100px of height + 10px of border */
+   border: 6px solid #faab4b;
+   border-bottom: 0;
+}
+
+section.clients .clients .client.active .image img , section.clients .clients .client:hover .image img{
+   margin-top: 75px;
+}
+
+section.clients .clients .client .image{
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+section.clients .clients .client .image img{
+  width: 120px;
+  height: 120px;
+  border-radius: 100%;
+}
+
+section.clients .clients .client.active span.name , section.clients .clients .client:hover span.name{
+  padding-top: 75px;
+}
+
+section.clients .client span.name {
+    font-family: "Rubik";
+    font-size: 20px;
+    font-weight: bold;
+    color: #5c5c5c;
+    padding-top: 4px;
+}
+
+section.clients .client span.company {
+    font-family: "Rubik";
+    font-size: 14px;
+    font-weight: 100;
+    color: #5c5c5c;
+    padding-top: 4px;
 }
