@@ -22,3 +22,15 @@ $("ul.titles > [data-tab]").on("click", function(i){
   $("ul.contents > [data-tab]").removeClass("active");
   $("ul.contents > [data-tab='"+data+"']").addClass("active");
 });
+
+$(".clients > [data-client]").on("click", function(i){
+  let data = $(this).attr("data-client");
+
+
+  $(".clients > [data-client].active").removeClass("active");
+  $(this).addClass("active");
+
+  $(".clients .texts > [data-client]").removeClass("active");
+  $(".clients .texts > [data-client='"+data+"']").addClass("active");
+
+});
