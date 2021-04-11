@@ -359,7 +359,7 @@ section.spacer:after {
 section.installation {
       width: 100vw;
       background-color: #f3a54f;
-      padding: 35px;
+      padding: 35px 0;
 
       display: flex;
       align-items: center;
@@ -509,4 +509,53 @@ section.installation .container .pane.descriptions .description.des-5 {
 
 section.installation .container .pane.descriptions .description.des-6 {
  background: linear-gradient(to right, rgba(44,74,111,0.75), rgba(44,74,111,0.75)), url(../images/rural.jpg) no-repeat top center ;
+}
+
+section.instagram {
+  width: 100vw;
+  background-color: #ffffff;
+  padding: 35px 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+}
+
+section.instagram .follow {
+  font-family: "Rubik";
+  font-size: 20px;
+  font-weight: 100;
+  color: #5c5c5c;
+  margin: 0px;
+  display: block;
+  padding: 10px 0;
+  width: calc(100% - 70px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  position: relative;
+}
+
+section.instagram .follow img {
+  width: 30px;
+  height: 30px;
+  margin: 0 15px;
+}
+
+section.instagram .feed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  position: relative;
+  flex-wrap: wrap;
+  padding: 15px 0;
+}
+section.instagram .feed img{
+  width: 25%;
+  height: 350px;
 }
