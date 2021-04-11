@@ -1,4 +1,16 @@
 
+$(".pane.icons > [data-pane]").on("click", function(i){
+  let data = $(this).attr("data-pane");
+
+
+  $(".pane.icons > [data-pane].active").removeClass("active");
+  $(this).addClass("active");
+
+  $(".pane.descriptions > [data-pane]").removeClass("active");
+  $(".pane.descriptions > [data-pane='"+data+"']").addClass("active");
+
+});
+
 $("ul.titles > [data-tab]").on("click", function(i){
   let data = $(this).attr("data-tab");
 
@@ -9,6 +21,4 @@ $("ul.titles > [data-tab]").on("click", function(i){
 
   $("ul.contents > [data-tab]").removeClass("active");
   $("ul.contents > [data-tab='"+data+"']").addClass("active");
-
-  console.log(data);
 });
