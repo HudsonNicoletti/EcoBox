@@ -1,0 +1,87 @@
+/* Extra small devices (phones, less than 768px) */
+@media only screen and (max-width: 767px)
+{
+  nav ul {
+    display: none !important;
+  }
+
+  section.index {
+    height: 150vh !important;
+  }
+  section.index > .hero {
+    margin-top: 0 !important;
+  }
+  section.index > .hero h1 {
+    font-size: 60px !important;
+    line-height: 60px !important;
+    word-wrap: break-word;
+  }
+
+  section.index > .hero p {
+    width: 80% !important;
+  }
+
+  section.tabs .container .titles {
+      flex-direction: column !important;
+  }
+  section.tabs .container .titles li {
+    width: 100% !important;
+  }
+  section.tabs .container .contents li {
+    flex-direction: column !important;
+  }
+  section.tabs .container .contents li .item {
+    width: 100% !important;
+  }
+
+  section.installation .container {
+    flex-direction: column-reverse !important;
+  }
+
+  section.installation .container .pane {
+    width: 100% !important;
+  }
+  section.installation .container .pane.descriptions .description p {
+    font-size: 16px !important;
+  }
+  section.installation .container .pane.icons .icon {
+    width: 50% !important;
+    height: 25% !important;
+  }
+  section.installation .container .pane.icons .icon img {
+    width: 100px !important;
+    height: 100px !important;
+  }
+  section.instagram .feed img {
+    width: 50% !important;
+  }
+
+  section.clients .clients .client .image{
+    width: 90px !important;
+    height: 45px !important;
+    border-top-left-radius: 49px !important;
+    border-top-right-radius: 49px !important;
+  }
+  section.clients .clients .client .image img{
+    width: 80px !important;
+    height: 80px !important;
+  }
+  .estimate {
+    flex-direction: column !important;
+  }
+
+
+  footer .nav{
+    flex-direction: column !important;
+  }
+
+  footer .nav ul {
+    width: 100% !important;
+    padding-left: 0px;
+    margin-left: 0px;
+  }
+
+  footer .info {
+    flex-direction: column-reverse !important;
+  }
+}

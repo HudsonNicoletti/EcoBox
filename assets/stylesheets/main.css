@@ -152,7 +152,7 @@ section.index > .hero h1 {
   color: #ffffff;
   line-height: 115px;
   margin: 0px;
-  padding: 0px;
+  padding: 10px 0px 0px 0px;
   z-index: 2;
 
   animation: fadeInLeft; /* referring directly to the animation's @keyframe declaration */
