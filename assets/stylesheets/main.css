@@ -118,7 +118,7 @@ section.index {
   padding: 0;
 
   display: flex;
-  flex-align: center;
+  align-items: center;
   justify-content:center;
   flex-direction: row;
 }
@@ -341,7 +341,7 @@ section.spacer {
     padding: 0;
 
     display: flex;
-    flex-align: center;
+    align-items: center;
     justify-content:center;
     flex-direction: row;
     position: relative;
@@ -354,4 +354,138 @@ section.spacer:after {
   height:  12px;
   background: #faab4b;
   top: -4px;
+}
+
+section.installation {
+      width: 100vw;
+      background-color: #f3a54f;
+      padding: 35px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      position: relative;
+}
+
+section.installation h1 {
+  font-family: "Nevrada";
+  font-size: 46px;
+  color: #ffffff;
+  margin: 0px;
+  padding: 5px;
+  display: block;
+  text-align: center;
+}
+section.installation h2 {
+  font-family: "Rubik";
+  font-size: 16px;
+  font-weight: 100;
+  color: #ffffff;
+  margin: 0px;
+  padding: 5px;
+  display: block;
+  text-align: center;
+}
+section.installation .spacer {
+  display: block;
+  width: 10vw;
+  height: 5px;
+  background: #ffffff;
+  margin: 10px 0;
+}
+
+section.installation .container {
+  width: 75vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-direction: row;
+  padding: 25px 0;
+}
+section.installation .container .pane{
+  width: 50%;
+  height: 600px;
+  background: #294256;
+  position: relative;
+}
+section.installation .container .pane.icons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-direction: row;
+  flex-wrap: wrap;
+
+}
+section.installation .container .pane.icons .icon {
+  width: 33.3%;
+  height: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: rgba(249,150,56, 0.0);
+  transition: all 0.2s ease-in;
+  text-decoration: none;
+}
+
+section.installation .container .pane.icons .icon.active {
+  background-color: rgba(249,150,56, 1.0);
+}
+
+section.installation .container .pane.icons .icon:hover {
+  background-color: rgba(249,150,56, 0.8);
+}
+
+section.installation .container .pane.icons .icon img {
+ width: 150px;
+ height: 150px;
+}
+
+section.installation .container .pane.icons .icon p {
+    font-family: "Rubik";
+    font-size: 20px;
+    font-weight: 100;
+    color: #ffffff;
+    margin: 0px;
+    padding: 5px;
+    display: block;
+    text-align: center;
+}
+
+section.installation .container .pane.descriptions {
+
+}
+
+section.installation .container .pane.descriptions .description {
+  display: none;
+  text-wrap: break-word;
+  transition: all 0.2s ease-in;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(44,74,111, 1.0), rgba(44,74,111, 1.0)), url(../images/rural.jpg) no-repeat ;
+  background-position: center;
+  background-size: cover !important;
+}
+
+section.installation .container .pane.descriptions .description.active {
+  display: flex;
+}
+
+section.installation .container .pane.descriptions .description p {
+  font-family: "Rubik";
+  font-size: 20px;
+  font-weight: 100;
+  color: #ffffff;
+  margin: 0px;
+  display: block;
+  padding: 10px 35px;
+}
+
+section.installation .container .pane.descriptions .description.des-3 {
+ background: linear-gradient(to right, rgba(44,74,111,0.75), rgba(44,74,111,0.75)), url(../images/rural.jpg) no-repeat top center ;
 }
