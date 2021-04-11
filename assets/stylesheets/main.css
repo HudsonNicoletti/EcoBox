@@ -18,6 +18,26 @@ body , html {
   padding: 0;
 }
 
+.whatsapp {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.whatsapp img{
+  width: 50px;
+  height: 50px;
+}
+
+.whatsapp:hover {
+  animation: bounce; /* referring directly to the animation's @keyframe declaration */
+  animation-duration: 1s; /* don't forget to set a duration! */
+}
 
 /* navigation */
 
@@ -248,7 +268,6 @@ section.tabs .container .titles li.active {
 
 section.tabs .container .titles li:hover {
   background: #fa9435;
-}
 }
 
 section.tabs .container .contents {
@@ -670,6 +689,7 @@ section.clients .clients .client .image img{
   width: 120px;
   height: 120px;
   border-radius: 100%;
+  object-fit: cover;
 }
 
 section.clients .clients .client.active span.name , section.clients .clients .client:hover span.name{
@@ -727,4 +747,89 @@ section.clients .client span.company {
 }
 .estimate a:hover {
   background-color: rgba(250,171,75,0.69);
+}
+
+footer {
+  width: 100vw;
+  background-color: #294256;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+footer .nav{
+  width: 75%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  padding: 30px 0;
+  border-bottom: 4px solid #faab4b;
+}
+footer .nav > .logo img{
+  height: 50px;
+}
+
+footer .nav ul {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  list-style: none;
+  width: 50%;
+}
+
+footer .nav ul li {
+  padding: 6px;
+  font-family: "Rubik";
+  font-weight: regular;
+  color: #ffffff;
+  letter-spacing: 250;
+  text-transform: uppercase;
+  padding: 6px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  margin: 0 10px;
+  transition: all 0.2s ease-in;
+  border-bottom: 0px solid #faab4b;
+}
+
+footer .nav .social {
+    width: 200px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    list-style: none;
+}
+
+footer .nav .social a {
+  padding: 15px;
+}
+
+footer .nav .social img {
+  width: 30px;
+  height: 30px;
+  filter: invert(1);
+}
+
+footer .info {
+  width: 75%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  list-style: none;
+  padding: 25px 0;
+}
+
+footer .info ul {
+  list-style: none;
+  font-family: "Rubik";
+  font-weight: regular;
+  color: #ffffff;
+  letter-spacing: 250;
+}
+footer .info ul li a {
+  color: #faab4b;
+  text-decoration: none;
 }
