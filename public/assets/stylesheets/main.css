@@ -195,6 +195,15 @@ section.index > .hero p {
   animation: fadeInLeft; /* referring directly to the animation's @keyframe declaration */
   animation-duration: 2s; /* don't forget to set a duration! */
 }
+section.index > .hero p:before {
+  position: absolute;
+  content: "";
+  top: 0;
+  left: -800px;
+  height: 100%;
+  width: 800px;
+  background-color: rgba(19,53,83, 0.8);
+}
 
 section.index > .hero .more {
   padding: 10px 20px;
