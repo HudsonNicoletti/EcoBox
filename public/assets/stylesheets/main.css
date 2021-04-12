@@ -158,7 +158,8 @@ section.index > .hero h1 {
   line-height: 115px;
   margin: 0px;
   padding: 10px 0px 0px 0px;
-  z-index: 2;
+  position: relative;
+  z-index: 3;
 
   animation: fadeInLeft; /* referring directly to the animation's @keyframe declaration */
   animation-duration: 2s; /* don't forget to set a duration! */
@@ -169,7 +170,7 @@ section.index > .hero h4 {
   color: rgba(255,255,255, 0.5);
   text-transform: uppercase;
   margin: 0px;
-  padding: 0px;
+  padding: 0px 0px 35px 0px;
 
   animation: fadeInLeft; /* referring directly to the animation's @keyframe declaration */
   animation-duration: 2s; /* don't forget to set a duration! */
@@ -194,6 +195,8 @@ section.index > .hero p {
   position: relative;
   animation: fadeInLeft; /* referring directly to the animation's @keyframe declaration */
   animation-duration: 2s; /* don't forget to set a duration! */
+  position: relative;
+  margin-top: -55px;
 }
 section.index > .hero p:before {
   position: absolute;
