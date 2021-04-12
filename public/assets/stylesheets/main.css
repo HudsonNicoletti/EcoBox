@@ -59,20 +59,34 @@ nav {
   animation-duration: 1s; /* don't forget to set a duration! */
 }
 
+.left-align{
+  text-align: left !important;
+}
+
 nav.active {
   background: rgba(44, 74, 111, 1.0);
   position: fixed;
 }
 
-nav > .logo {
+nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: row;
+  height: 60px;
+  width: 75vw;
+  position: relative;
+}
+
+nav .container  .logo {
   display: flex;
 }
 
-nav > .logo img{
+nav .container  .logo img{
   height: 50px;
 }
 
-nav ul {
+nav .container  ul {
   display: flex;
   flex-direction: row;
   justify-content: space-around;
@@ -80,7 +94,7 @@ nav ul {
   width: 50%;
 }
 
-nav ul li {
+nav .container ul li {
   padding: 6px;
   font-family: "Rubik";
   font-weight: regular;
@@ -96,22 +110,22 @@ nav ul li {
   border-bottom: 0px solid #faab4b;
 }
 
-nav ul li a {
+nav .container  ul li a {
   text-decoration: none;
   color: #ffffff;
 }
 
-nav ul li.active {
+nav .container ul li.active {
   font-weight: bold;
   border-bottom: 4px solid #faab4b;
 }
 
-nav ul li:hover {
+nav .container ul li:hover {
   border-bottom: 4px solid #faab4b;
   cursor: pointer;
 }
 
-nav a.cta {
+nav .container  a.cta {
   display: block;
   padding: 10px 20px;
   font-family: "Rubik";
@@ -126,7 +140,7 @@ nav a.cta {
   text-decoration: none;
 }
 
-nav a.cta:hover {
+nav .container a.cta:hover {
   background-color: rgba(250,171,75,0.9);
   cursor: pointer;
 }
@@ -190,7 +204,7 @@ section.index > .hero p {
   line-height: 40px ;
   z-index: 1;
   background-color: rgba(19,53,83, 0.8);
-  padding: 70px 40px;
+  padding: 50px 40px 50px 0px;
   border-radius: 0 0 150px 0;
   position: relative;
   animation: fadeInLeft; /* referring directly to the animation's @keyframe declaration */

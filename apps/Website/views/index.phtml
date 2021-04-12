@@ -13,16 +13,18 @@
 <body>
 
   <nav id="nav">
-    <div class="logo">
-      <img src="assets/images/logo/Branca.png" alt="">
+    <div class="container">
+      <div class="logo">
+        <img src="assets/images/logo/Branca.png" alt="">
+      </div>
+      <ul class="menu">
+        <li class="active"> <a href="/">Início</a> </li>
+        <li>Sobre</li>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="/contato">Contato</a></li>
+      </ul>
+      <a href="" class="cta">Orçamento</a>
     </div>
-    <ul class="menu">
-      <li class="active">Início</li>
-      <li>Sobre</li>
-      <li><a href="/blog">Blog</a></li>
-      <li><a href="/contato">Contato</a></li>
-    </ul>
-    <a href="" class="cta">Orçamento</a>
   </nav>
 
   <?php echo $this->getContent();?>

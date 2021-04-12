@@ -1,6 +1,10 @@
 /* Extra small devices (phones, less than 768px) */
 @media only screen and (max-width: 767px)
 {
+  nav {
+    width: 100vw !important;
+  }
+
   nav ul {
     display: none !important;
   }
@@ -68,6 +72,10 @@
   }
   .estimate {
     flex-direction: column !important;
+  }
+
+  section.tabs .container .contents li iframe {
+    width: 100% !important;
   }
 
 
