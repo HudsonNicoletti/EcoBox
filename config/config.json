@@ -1,0 +1,26 @@
+{
+    "database": {
+        "adapter"      : "mysql",
+        "host"         : "127.0.0.1",
+        "username"     : "root",
+        "password"     : "root",
+        "dbname"       : "test",
+        "charset"      : "utf8﻿"
+    },
+
+    "mail": {
+        "host"         : "",
+        "username"     : "",
+        "password"     : "",
+        "port"         : 587,
+        "security"     : "tls",
+        "charset"      : "UTF-8",
+        "email"        : "contact@hudsonnicoletti.com",
+        "name"         : "Hudson Nicoletti"
+    },
+
+    "server": {
+      "debug": true,
+      "default_language": "english"
+    }
+}
