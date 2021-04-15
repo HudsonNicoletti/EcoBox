@@ -12,10 +12,10 @@
 </head>
 <body>
 
-  <nav id="nav">
+  <nav id="nav" data-active="<?php echo (($this->router->getControllerName() != "") ? "true" : "false"); ?>">
     <div class="container">
       <div class="logo">
-        <img src="assets/images/logo/Branca.png" alt="">
+        <img src="/assets/images/logo/Branca.png" alt="">
       </div>
       <ul class="menu">
         <li class="active"> <a href="/">Início</a> </li>
@@ -32,7 +32,7 @@
   <footer>
     <div class="nav">
       <div class="logo">
-        <img src="assets/images/logo/Branca.png" alt="">
+        <img src="/assets/images/logo/Branca.png" alt="">
       </div>
       <ul class="menu">
         <li>Início</li>
@@ -41,9 +41,9 @@
         <li>Contato</li>
       </ul>
       <div class="social">
-        <a href="#"><img src="assets/images/icons/WhatsApp.svg" alt=""></a>
-        <a href="#"><img src="assets/images/icons/Instagram.svg" alt=""></a>
-        <a href="#"><img src="assets/images/icons/Facebook.svg" alt=""></a>
+        <a href="#"><img src="/assets/images/icons/WhatsApp.svg" alt=""></a>
+        <a href="#"><img src="/assets/images/icons/Instagram.svg" alt=""></a>
+        <a href="#"><img src="/assets/images/icons/Facebook.svg" alt=""></a>
       </div>
     </div>
     <div class="info">
@@ -60,7 +60,7 @@
     </div>
   </footer>
 
-  <a href="https://wa.me/+554333670559" class="whatsapp"><img src="assets/images/icons/WhatsApp/whatsapp-logo-2-1.png" alt=""></a>
+  <a href="https://wa.me/+554333670559" class="whatsapp"><img src="/assets/images/icons/WhatsApp/whatsapp-logo-2-1.png" alt=""></a>
 
   <?php echo $this->assets->outputJs(); ?>
 

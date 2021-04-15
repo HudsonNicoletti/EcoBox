@@ -92,4 +92,16 @@
   footer .info {
     flex-direction: column-reverse !important;
   }
+
+  section.blog-posts .post {
+    width: 100% !important;
+    flex-direction: column !important;
+  }
+
+  section.blog-posts .post .data{
+    width: 100% !important;
+  }
+  section.blog-posts .post img{
+    width: 100% !important;
+  }
 }
