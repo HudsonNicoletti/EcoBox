@@ -194,6 +194,7 @@ section.index > .hero h1 u{
   margin-top: 6px;
   text-decoration-color: #faab4b;
   text-decoration-thickness: 4px;
+  text-decoration-skip-ink: none;
 }
 
 section.index > .hero p {
@@ -204,7 +205,7 @@ section.index > .hero p {
   line-height: 40px ;
   z-index: 1;
   background-color: rgba(19,53,83, 0.8);
-  padding: 50px 40px 50px 0px;
+  padding: 70px 40px 80px 0px;
   border-radius: 0 0 150px 0;
   position: relative;
   animation: fadeInLeft; /* referring directly to the animation's @keyframe declaration */
@@ -223,7 +224,7 @@ section.index > .hero p:before {
 }
 
 section.index > .hero .more {
-  padding: 10px 20px;
+  padding: 4px 40px;
   font-family: "Rubik";
   font-weight: thin;
   color: #ffffff;
@@ -567,7 +568,7 @@ section.installation .container .pane.descriptions .description.des-6 {
 section.instagram {
   width: 100vw;
   background-color: #ffffff;
-  padding: 35px 0 0 0;
+  padding: 15px 0 0 0;
 
   display: flex;
   align-items: center;
