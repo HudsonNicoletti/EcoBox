@@ -810,20 +810,26 @@ footer .nav ul {
   width: 50%;
 }
 
-footer .nav ul li {
+footer .nav ul li a{
   padding: 6px;
   font-family: "Rubik";
   font-weight: regular;
   color: #ffffff;
   letter-spacing: 250;
   text-transform: uppercase;
-  padding: 6px;
   display: flex;
   flex-direction: row;
   justify-content: space-around;
   margin: 0 10px;
   transition: all 0.2s ease-in;
   border-bottom: 0px solid #faab4b;
+  text-decoration: none;
+  padding: 6px 6px 6px 6px;
+}
+
+footer .nav ul li a:hover {
+  border-bottom: 4px solid #faab4b;
+  padding: 6px 6px 2px 6px;
 }
 
 footer .nav .social {
@@ -835,7 +841,19 @@ footer .nav .social {
 }
 
 footer .nav .social a {
-  padding: 15px;
+  padding: 10px;
+  border: 0px solid #faab4b;
+  border-radius: 100%;
+  margin: 2px 7px;
+  display: flex;
+  flex-direction: center;
+  justify-content: center;
+  transition: all 0.2s ease-in;
+}
+
+footer .nav .social a:hover {
+  border: 2px solid #faab4b;
+  margin: 0px 5px;
 }
 
 footer .nav .social img {
