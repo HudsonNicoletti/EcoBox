@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+<?php $controllerName=$this->router->getControllerName(); ?>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -12,16 +13,16 @@
 </head>
 <body>
 
-  <nav id="nav" data-active="<?php echo (($this->router->getControllerName() != "") ? "true" : "false"); ?>">
+  <nav id="nav" data-active="<?php echo (($controllerName != "") ? "true" : "false"); ?>">
     <div class="container">
       <div class="logo">
         <img src="/assets/images/logo/Branca.png" alt="">
       </div>
       <ul class="menu">
-        <li class="active"> <a href="/">Início</a> </li>
+        <li class="<?php echo (($controllerName == "") ? "active" : ""); ?>"> <a href="/">Início</a> </li>
         <li>Sobre</li>
-        <li><a href="/blog">Blog</a></li>
-        <li><a href="/contato">Contato</a></li>
+        <li class="<?php echo (($controllerName == "blog") ? "active" : ""); ?>"><a href="/blog">Blog</a></li>
+        <li class="<?php echo (($controllerName == "contact") ? "active" : ""); ?>"><a href="/contato">Contato</a></li>
       </ul>
       <a href="" class="cta">Orçamento</a>
     </div>
