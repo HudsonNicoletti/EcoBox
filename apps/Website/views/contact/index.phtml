@@ -1,26 +1,32 @@
-<section class="blog-posts">
+<section class="contact">
 
-  <div class="filters">
-    <ul>
-      <li class="active">Recentes</li>
-    </ul>
-    <input type="text" data-search="" placeholder="Pesquisar" />
-  </div>
+  <h1>Contato</h1>
+  <h2>ALGUMA PERGUNTA OU OBSERVAÇÃO? ESCREVA-NOS UMA MENSAGEM!</h2>
+  <div class="spacer"></div>
 
-
-  <?php for ($i=0; $i < 5; $i++): ?>
-    <div class="post">
-
-      <div class="data">
-        <h1>Mitos e Verdades quando o assunto é energia solar</h1>
-        <small>por <b>joão luiz dória</b> - 11 de Abril de 2021</small>
-        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ex alias eaque quo quisquam dolorem. Vitae a, id eius. Libero distinctio voluptatem numquam laborum illum nihil accusantium maxime nisi, voluptatibus impedit.</p>
+  <div class="container">
+    <div class="map" id="map">googlemaps</div>
+    <form action="/contact/send" method="post" charset="utf-8">
+      <div class="item"><span>Primeiro Nome</span> <input type="text" name="name" /> </div>
+      <div class="item"><span>Ultimo Nome</span> <input type="text" name="last" /> </div>
+      <div class="item"><span>E-Mail</span>    <input type="text" name="email" /> </div>
+      <div class="item"><span>Telefone</span>  <input type="text" name="phone" /> </div>
+      <div class="item fullwidth"><span>Mensagem</span> <textarea name="msg" ></textarea></div>
+      <div class="wrapper">
+        <button type="submit"> Enviar </button>
       </div>
 
-      <img src="https://via.placeholder.com/250" alt="">
+      <div class="divider"></div>
 
-      <a href="/blog/" class="more"> Ler Tudo</a>
-    </div>
-  <?php endfor; ?>
+      <div class="info">
+        <h1>informaçōes para contato</h1>
+        <ul>
+          <li><i class="icon"></i><a href="mailto:comercial@ecobox.eng.br">comercial@ecobox.eng.br</a></li>
+          <li><i class="icon"></i><a href="tel:4333670559">(43) 3367-0559</a> ou <a href="tel:43996260559">(43) 99626-0559</a></li>
+        </ul>
+      </div>
+    </form>
+
+  </div>
 
 </section>

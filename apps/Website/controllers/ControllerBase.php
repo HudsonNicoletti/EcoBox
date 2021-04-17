@@ -16,7 +16,9 @@ class ControllerBase extends Controller
     ->addCss('assets/stylesheets/animate.css')
     ->addCss('assets/stylesheets/responsive.css')
     ->addCss('assets/stylesheets/main.css')
+    ->addCss('https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.css')
     ->addJs('assets/scripts/jquery.min.js')
+    ->addJs("https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.js",false)
     ->addJs('assets/scripts/scroll.js')
     ->addJs('assets/scripts/app.js');
 

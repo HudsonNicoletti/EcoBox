@@ -24,7 +24,7 @@
         <li class="<?php echo (($controllerName == "blog") ? "active" : ""); ?>"><a href="/blog">Blog</a></li>
         <li class="<?php echo (($controllerName == "contact") ? "active" : ""); ?>"><a href="/contato">Contato</a></li>
       </ul>
-      <a href="" class="cta">Orçamento</a>
+      <a href="" class="cta">Simulação</a>
     </div>
   </nav>
 
@@ -65,6 +65,19 @@
   <a href="https://wa.me/+554333670559" class="whatsapp"><img src="/assets/images/icons/WhatsApp/whatsapp-logo-2-1.png" alt=""></a>
 
   <?php echo $this->assets->outputJs(); ?>
+  <script>
+      mapboxgl.accessToken = 'pk.eyJ1IjoiaHVkc29ubmljb2xldHRpIiwiYSI6ImNrbm04enNyczBvZWUydnJ5bzBjcTB2NG4ifQ.HxFE07NlP1YEhi0gbWKd5w';
+      var map = new mapboxgl.Map({
+      container: 'map',
+      style: 'mapbox://styles/mapbox/streets-v11',
+      center: [-51.161120,-23.343770], // starting position [lng, lat]
+      zoom: 14 // starting zoom
+    });
+
+    var marker1 = new mapboxgl.Marker({ color: 'orange' })
+    .setLngLat([-51.161120,-23.343770])
+    .addTo(map);
+  </script>
 
 </body>
 </html>
