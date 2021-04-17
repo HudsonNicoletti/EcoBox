@@ -56,7 +56,7 @@
     width: 100px !important;
     height: 100px !important;
   }
-  section.instagram .feed img {
+  section.instagram .feed a {
     width: 50% !important;
   }
 
