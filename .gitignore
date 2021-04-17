@@ -1,4 +1,3 @@
-
 ### macOS ###
 # General
 .DS_Store
@@ -27,5 +26,5 @@ Network Trash Folder
 Temporary Items
 .apdisk
 
-!libraries/composer.json
 libraries/*
+!libraries/composer.json

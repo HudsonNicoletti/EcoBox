@@ -127,6 +127,12 @@ $di['mail'] = function () use ($cf) {
       "functions" => $mail
     ];
 };
+#   Configure PHPMailer ( loaded by composer ) , returning the mail ini config & PHPMailer functions
+$di['insta'] = function () use ($cf) {
+  $gh = new GuzzleHttp\Client();
+  $instagram = new InstagramScraper\Instagram($gh);
+  return $instagram;
+};
 
 #    Registering a router
 $di['router'] = function () {
