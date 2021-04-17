@@ -7,7 +7,7 @@ class IndexController extends ControllerBase
   public function IndexAction()
   {
     $photos = [];
-    $medias = $this->insta->getMedias('ecoboxengenharia');
+    $medias = $this->insta->getCurrentTopMediasByTagName('ecoboxengenharia'); // hastag shows
     for ($i=0; $i <= 7; $i++) {
       array_push($photos, $medias[$i]->getImageHighResolutionUrl());
     }
