@@ -1219,6 +1219,8 @@ section.contact .container form .info h1{
   font-family: "Rubik";
   font-weight: 400;
   text-align:left;
+  padding: 10px 0px;
+  margin: 0;
 }
 
 section.contact .container form .info ul {
@@ -1227,10 +1229,12 @@ section.contact .container form .info ul {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
+  padding: 10px 0px;
+  margin: 0;
 }
 section.contact .container form .info ul li {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: flex-start;
   flex-wrap: wrap;
   width: 50%;
@@ -1238,7 +1242,30 @@ section.contact .container form .info ul li {
   font-weight: bold;
   color: #ffffff;
   line-height: 20px;
+  padding: 0;
+  margin: 0;
 }
+
+section.contact .container form .info ul li:nth-of-type(odd)  i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  background: url(../images/icons/email.svg) no-repeat center center;
+  background-size: cover;
+}
+section.contact .container form .info ul li:nth-of-type(even)  i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  background: url(../images/icons/phone.svg) no-repeat center center;
+  background-size: cover;
+}
+
+
 section.contact .container form .info ul li a {
   text-decoration: none;
   text-transform: uppercase;

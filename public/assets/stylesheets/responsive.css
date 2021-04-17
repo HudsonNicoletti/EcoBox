@@ -108,4 +108,35 @@
   section.blog-posts .post img{
     width: 100% !important;
   }
+
+  section.contact .container {
+    flex-direction: column !important;
+    width: 100vw !important;
+  }
+
+  section.contact .container .map {
+    width: 100% !important;
+    height: 300px !important;
+    padding: 0 !important;
+    margin: 0px !important;
+  }
+
+  section.contact .container form{
+    width: 100% !important;
+    padding: 15px 0px !important;
+  }
+
+  section.contact .container form .item {
+      width: 100% !important;
+  }
+
+  section.contact .container form .info ul {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+  }
+
+  section.contact .container form .info ul li {
+    width: 100% !important;
+    padding: 20px 0px !important;
+  }
 }

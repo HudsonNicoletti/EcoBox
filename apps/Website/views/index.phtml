@@ -65,6 +65,8 @@
   <a href="https://wa.me/+554333670559" class="whatsapp"><img src="/assets/images/icons/WhatsApp/whatsapp-logo-2-1.png" alt=""></a>
 
   <?php echo $this->assets->outputJs(); ?>
+
+  <?php if(($controllerName == "contact")): ?>
   <script>
       mapboxgl.accessToken = 'pk.eyJ1IjoiaHVkc29ubmljb2xldHRpIiwiYSI6ImNrbm04enNyczBvZWUydnJ5bzBjcTB2NG4ifQ.HxFE07NlP1YEhi0gbWKd5w';
       var map = new mapboxgl.Map({
@@ -78,6 +80,7 @@
     .setLngLat([-51.161120,-23.343770])
     .addTo(map);
   </script>
+  <?php endif; ?>
 
 </body>
 </html>
