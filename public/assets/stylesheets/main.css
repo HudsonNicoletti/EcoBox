@@ -703,17 +703,21 @@ section.clients .clients .client{
   cursor: pointer;
 }
 
-section.clients .clients .client.active .image , section.clients .clients .client:hover .image {
+section.clients .clients .client.active .image:before , section.clients .clients .client:hover .image:before {
    width: 150px;
    height: 75px; /* as the half of the width */
    border-top-left-radius: 81px;  /* 100px of height + 10px of border */
    border-top-right-radius: 81px; /* 100px of height + 10px of border */
    border: 6px solid #faab4b;
    border-bottom: 0;
+   content: "";
+   position: absolute;
+   top: 0;
+   left: -6px;
 }
 
 section.clients .clients .client.active .image img , section.clients .clients .client:hover .image img{
-   margin-top: 75px;
+   /* margin-top: 75px; */
 }
 
 section.clients .clients .client .image{
@@ -723,6 +727,7 @@ section.clients .clients .client .image{
   align-items: center;
   justify-content: center;
   flex-direction: column;
+  position: relative;
 }
 section.clients .clients .client .image img{
   width: 120px;
@@ -732,7 +737,7 @@ section.clients .clients .client .image img{
 }
 
 section.clients .clients .client.active span.name , section.clients .clients .client:hover span.name{
-  padding-top: 75px;
+  /* padding-top: 75px; */
 }
 
 section.clients .client span.name {

@@ -62,14 +62,18 @@
 
   section.clients .clients .client .image{
     width: 90px !important;
+    height: 90px !important;
+  }
+  section.clients .clients .client.active .image:before  {
     height: 45px !important;
-    border-top-left-radius: 49px !important;
-    border-top-right-radius: 49px !important;
+    width: 90px !important;
   }
   section.clients .clients .client .image img{
     width: 80px !important;
     height: 80px !important;
   }
+
+
   .estimate {
     flex-direction: column !important;
   }
