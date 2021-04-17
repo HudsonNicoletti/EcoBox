@@ -19,6 +19,8 @@
         "name"         : "Hudson Nicoletti"
     },
 
+    "GuzzleHttp" : ["nicolettiapi","qyfmak-1gowco-fipbyD"],
+
     "server": {
       "debug": true,
       "default_language": "english"

@@ -4,19 +4,25 @@ namespace Website\Controllers;
 
 class IndexController extends ControllerBase
 {
+  public $photos = [];
+
   public function IndexAction()
   {
-    // $photos = [];
-    // // $medias = $this->insta->getCurrentTopMediasByTagName('energiasolar');
-    // $medias = $this->insta->getMedias('ecoboxengenharia',8);
-    // $count = (count($medias) >= 7 ? 8 : count($medias));
-    //
-    // for ($i=0; $i < $count ; $i++) {
-    //   array_push($photos, $medias[$i]->getImageHighResolutionUrl());
-    // }
 
-    $this->view->instaPhotos = $photos;
+    $instagram = $this->instagramImages();
+
+    $this->view->instaPhotos = $this->photos;
     $this->view->pick("index/index");
+  }
+
+  public function instagramImages()
+  {
+    $medias = $this->insta->getCurrentTopMediasByTagName('energiasolar');
+    $count = (count($medias) >= 7 ? 8 : count($medias));
+
+    for ($i=0; $i < $count ; $i++) {
+      array_push($this->photos, [ $medias[$i]->getImageHighResolutionUrl(), $medias[$i]->getLink() ]);
+    }
   }
 
 }

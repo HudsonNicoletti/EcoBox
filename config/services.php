@@ -16,6 +16,8 @@ use Phalcon\Mvc\Dispatcher\Exception as DispatchException,
     Phalcon\Mvc\Router,
     Phalcon\Dispatcher;
 
+use Phpfastcache\Helper\Psr16Adapter;
+
 /**
   * Generates a new Default && grabs the config.json data
 **/
@@ -127,10 +129,11 @@ $di['mail'] = function () use ($cf) {
       "functions" => $mail
     ];
 };
-#   Configure PHPMailer ( loaded by composer ) , returning the mail ini config & PHPMailer functions
+
 $di['insta'] = function () use ($cf) {
-  $gh = new GuzzleHttp\Client();
-  $instagram = new InstagramScraper\Instagram($gh);
+  $instagram = \InstagramScraper\Instagram::withCredentials(new \GuzzleHttp\Client(), $cf->GuzzleHttp[0], $cf->GuzzleHttp[1], new Psr16Adapter('Files'));
+  $instagram->login();
+  $instagram->saveSession(); 
   return $instagram;
 };
 
