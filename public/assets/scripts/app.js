@@ -34,3 +34,9 @@ $(".clients > [data-client]").on("click", function(i){
   $(".clients .texts > [data-client='"+data+"']").addClass("active");
 
 });
+
+$('#about').on("click",function(){
+  var offset = ($(".tabs").offset().top - 90 );
+
+  scroll(0, offset);
+})

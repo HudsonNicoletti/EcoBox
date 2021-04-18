@@ -19,4 +19,22 @@ window.addEventListener('scroll', function(){
     else {
         remove_class_on_scroll();
     }
+
+    var tabs = ($(".tabs").offset().top - 90 );
+
+    if(scrollpos > tabs && scrollpos < (tabs + 190))
+    {
+        document.getElementById("index").classList.remove("active")
+        document.getElementById("about").classList.add("active")
+    }
+    else if(scrollpos > (tabs + 190))
+    {
+      document.getElementById("index").classList.add("active")
+      document.getElementById("about").classList.remove("active")
+    }
+    else if(scrollpos < (tabs + 190))
+    {
+      document.getElementById("index").classList.add("active")
+      document.getElementById("about").classList.remove("active")
+    }
 });
