@@ -15,7 +15,7 @@
         "port"         : 587,
         "security"     : "tls",
         "charset"      : "UTF-8",
-        "email"        : "comercial@ecobox.eng.br",
+        "email"        : "jluiz@ecobox.eng.br",
         "name"         : "Ecobox"
     },
 

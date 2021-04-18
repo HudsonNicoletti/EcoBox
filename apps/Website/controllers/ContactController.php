@@ -43,6 +43,8 @@ class ContactController extends ControllerBase
     $this->view->form = $form;
     $this->view->pick("contact/index");
   }
+
+  
   public function EmailAction()
   {
     $this->response->setContentType("application/json");
