@@ -15,8 +15,8 @@
         "port"         : 587,
         "security"     : "tls",
         "charset"      : "UTF-8",
-        "email"        : "contact@hudsonnicoletti.com",
-        "name"         : "Hudson Nicoletti"
+        "email"        : "comercial@ecobox.eng.br",
+        "name"         : "Ecobox"
     },
 
     "GuzzleHttp" : ["nicolettiapi","qyfmak-1gowco-fipbyD"],

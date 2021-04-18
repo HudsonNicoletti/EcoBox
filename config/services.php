@@ -15,7 +15,8 @@ use Phalcon\Mvc\Dispatcher\Exception as DispatchException,
     Phalcon\DI\FactoryDefault,
     Phalcon\Mvc\Router,
     Phalcon\Dispatcher;
-
+    
+use PHPMailer\PHPMailer\PHPMailer;
 use Phpfastcache\Helper\Psr16Adapter;
 
 /**
@@ -133,7 +134,7 @@ $di['mail'] = function () use ($cf) {
 $di['insta'] = function () use ($cf) {
   $instagram = \InstagramScraper\Instagram::withCredentials(new \GuzzleHttp\Client(), $cf->GuzzleHttp[0], $cf->GuzzleHttp[1], new Psr16Adapter('Files'));
   $instagram->login();
-  $instagram->saveSession(); 
+  $instagram->saveSession();
   return $instagram;
 };
 

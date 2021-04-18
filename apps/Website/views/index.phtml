@@ -80,6 +80,41 @@
     .setLngLat([-51.161120,-23.343770])
     .addTo(map);
   </script>
+
+  <script type="text/javascript">
+  $("[data-ajaxForm='true']").submit(function(){
+
+      var $this   = $(this),
+          action  = $this.attr("action"),
+          method  = $this.attr("method");
+
+          var content = {
+            name: $("#name").val(),
+            last: $("#last").val(),
+            phone: $("#phone").val(),
+            msg: $("#msg").val(),
+            email: $("#email").val()
+          };
+          //  Submit data
+          $.ajax({
+              url:  action,           //  Action  ( PHP SCRIPT )
+              type: method,           //  Method
+              data: content,          //  Data Created
+              processData: false,     //  Tell jQuery not to process the data
+              contentType: false,     //  Tell jQuery not to set contentType
+              dataType: "json",       //  Accept JSON response
+              cache: false,           //  Disale Cashing
+              success: function( response )
+              {
+                console.log(response);
+                $("#response").toggleClass("info");
+                $("#response h1").text(response.response);
+              }
+          });
+
+          event.preventDefault();
+});
+  </script>
   <?php endif; ?>
 
 </body>
