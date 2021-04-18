@@ -19,7 +19,7 @@
         "name"         : "Ecobox"
     },
 
-    "GuzzleHttp" : ["nicolettiapi","qyfmak-1gowco-fipbyD"],
+    "GuzzleHttp" : ["ecoboxengenharia","solarboxeco550"],
 
     "server": {
       "debug": true,

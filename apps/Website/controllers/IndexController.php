@@ -17,7 +17,7 @@ class IndexController extends ControllerBase
 
   public function instagramImages()
   {
-    $medias = $this->insta->getCurrentTopMediasByTagName('energiasolar');
+    $medias = $this->insta->getCurrentTopMediasByTagName('ecoboxengenharia');
     $count = (count($medias) >= 7 ? 8 : count($medias));
 
     for ($i=0; $i < $count ; $i++) {
