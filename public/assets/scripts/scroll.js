@@ -21,6 +21,7 @@ window.addEventListener('scroll', function(){
     }
 
     var tabs = ($(".tabs").offset().top - 90 );
+    var contact = $(".contact").offset().top;
 
     if(scrollpos > tabs && scrollpos < (tabs + 190))
     {
@@ -36,5 +37,17 @@ window.addEventListener('scroll', function(){
     {
       document.getElementById("index").classList.add("active")
       document.getElementById("about").classList.remove("active")
+    }
+
+
+    if(scrollpos > (contact - 60))
+    {
+        document.getElementById("index").classList.remove("active")
+        document.getElementById("contact").classList.add("active")
+    }
+    else
+    {
+      document.getElementById("index").classList.add("active")
+      document.getElementById("contact").classList.remove("active")
     }
 });

@@ -40,3 +40,9 @@ $('#about').on("click",function(){
 
   scroll(0, offset);
 })
+
+$('#contact').on("click",function(){
+  var offset = ($(".contact").offset().top - 90 );
+
+  scroll(0, offset);
+})

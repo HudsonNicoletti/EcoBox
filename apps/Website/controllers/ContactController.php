@@ -2,49 +2,15 @@
 
 namespace Website\Controllers;
 
-use Phalcon\Forms\Form,
-    Phalcon\Forms\Element\Text,
-    Phalcon\Forms\Element\Textarea,
-    Phalcon\Forms\Element\Hidden;
-
 
 class ContactController extends ControllerBase
 {
   public function IndexAction()
   {
-    $form = new Form();
-
-      $element['security'] = new Hidden( "security" ,[
-        'name'  => $this->security->getTokenKey(),
-        'value' => $this->security->getToken()
-      ]);
-
-      $element['name'] = new Text( "name" ,[
-        'required' => true,
-      ]);
-      $element['last'] = new Text( "last" ,[
-        'required' => true,
-      ]);
-      $element['email'] = new Text( "email" ,[
-        'required' => true,
-      ]);
-      $element['phone'] = new Text( "phone" ,[
-        'required' => false,
-      ]);
-      $element['msg'] = new Textarea( "msg" ,[
-        'required' => false,
-      ]);
-
-      foreach ($element as $e)
-      {
-        $form->add($e);
-      }
-
-    $this->view->form = $form;
-    $this->view->pick("contact/index");
+    # contact in indexview
   }
 
-  
+
   public function EmailAction()
   {
     $this->response->setContentType("application/json");

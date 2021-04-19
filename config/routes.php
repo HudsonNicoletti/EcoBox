@@ -1,12 +1,5 @@
 <?php
 
-$router->add("/contato", [
-  "namespace"  => "Website\Controllers",
-  "module"     => "Website",
-  'controller' => 'contact',
-  'action'     => 'index'
-]);
-
 $router->add("/contato/enviar", [
   "namespace"  => "Website\Controllers",
   "module"     => "Website",

@@ -29,7 +29,7 @@
         <li id="index" class="<?php echo (($controllerName == "") ? "active" : ""); ?>"> <a href="/">Início</a> </li>
         <li id="about">Sobre</li>
         <li class="<?php echo (($controllerName == "blog") ? "active" : ""); ?>"><a href="/blog">Blog</a></li>
-        <li class="<?php echo (($controllerName == "contact") ? "active" : ""); ?>"><a href="/contato">Contato</a></li>
+        <li id="contact"><a href="">Contato</a></li>
       </ul>
       <a href="" class="cta">Simulação</a>
     </div>
@@ -73,7 +73,6 @@
 
   <?php echo $this->assets->outputJs(); ?>
 
-  <?php if(($controllerName == "contact")): ?>
   <script>
       mapboxgl.accessToken = 'pk.eyJ1IjoiaHVkc29ubmljb2xldHRpIiwiYSI6ImNrbm04enNyczBvZWUydnJ5bzBjcTB2NG4ifQ.HxFE07NlP1YEhi0gbWKd5w';
       var map = new mapboxgl.Map({
@@ -121,7 +120,6 @@
           event.preventDefault();
 });
   </script>
-  <?php endif; ?>
 
 </body>
 </html>
