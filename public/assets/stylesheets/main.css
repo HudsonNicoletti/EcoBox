@@ -1102,8 +1102,9 @@ section.blog-posts .post-single .data small{
   font-weight: normal;
   color: #5c5c5c;
   text-transform: uppercase;
-
+  padding: 25px 0;
   font-size: 14px;
+  display: flex;
 }
 
 section.blog-posts .post-single .data p{
@@ -1112,6 +1113,58 @@ section.blog-posts .post-single .data p{
   color: #5c5c5c;
   text-align: justify;
   font-size: 14px;
+}
+
+section.blog-posts .post-single .fb-comments{
+    margin: 25px 0;
+    width: 100%;
+}
+
+section.blog-posts .post-single .fb-comments span iframe{
+    width: 100% !important;
+}
+
+section.blog-posts .post-single .estimate{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: row;
+    padding: 0;
+    margin: 0;
+}
+
+section.blog-posts .post-single .estimate p {
+  background-color: rgba(44, 74, 111, 1.0);
+  padding: 8px 15px;
+  color: #ffffff;
+  font-family: "Rubik";
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 58px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+section.blog-posts .post-single .estimate a {
+  padding: 15px 50px;
+  font-family: "Rubik";
+  font-weight: 100;
+  color: rgba(44, 74, 111, 1.0);
+  font-size: 32px;
+  letter-spacing: 250;
+  text-transform: uppercase;
+  border: 4px solid #faab4b;
+  decoration: none;
+  transition: all 0.2s ease-in;
+  background-color: rgba(250,171,75,0.0);
+  margin: 0 15px;
+  text-decoration: none;
+}
+section.blog-posts .post-single .estimate a:hover {
+  background-color: rgba(250,171,75,0.69);
 }
 
 section.contact {
