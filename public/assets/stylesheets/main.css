@@ -275,7 +275,6 @@ section.tabs .container .titles {
     padding: 0px;
 }
 section.tabs .container .titles li {
-  padding: 6px;
   font-family: "Rubik";
   font-weight: regular;
   color: #ffffff;
@@ -294,7 +293,7 @@ section.tabs .container .titles li {
 
 section.tabs .container .titles li.active {
   background: #fa9435;
-  transform: scale(1.1);
+  transform: scaleY(1.1);
 }
 
 section.tabs .container .titles li:hover {
