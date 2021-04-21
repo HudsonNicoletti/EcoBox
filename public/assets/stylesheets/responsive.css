@@ -140,3 +140,29 @@
     padding: 20px 0px !important;
   }
 }
+
+
+@media only screen and (min-width: 767px) and (max-width: 1024px)
+{
+  section.index > .hero {
+    margin-top: 0 !important;
+  }
+  section.index > .hero h1 {
+    font-size: 80px !important;
+    line-height: 80px !important;
+    word-wrap: break-word;
+  }
+  section.index > .hero p {
+    font-size: 16px !important;
+  }
+
+  section.installation .container .pane.descriptions .description p {
+    font-size: 16px !important;
+  }
+
+  section.contact .container {
+    width: 90vw !important;
+  }
+
+  
+}

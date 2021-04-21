@@ -163,7 +163,6 @@ section.index {
 
 section.index > .hero {
   width: 75vw;
-  margin-top: 20vh;
 }
 section.index > .hero h1 {
   font-family: "Nevrada";
@@ -461,7 +460,7 @@ section.installation .container {
 section.installation .container .pane{
   width: 50%;
   height: 600px;
-  background: #294256;
+  background: rgba(44,74,111, 1.0);
   position: relative;
 }
 section.installation .container .pane.icons {
@@ -494,8 +493,8 @@ section.installation .container .pane.icons .icon:hover {
 }
 
 section.installation .container .pane.icons .icon img {
- width: 150px;
- height: 150px;
+ width: 10vw;
+ /* height: 150px; */
 }
 
 section.installation .container .pane.icons .icon p {
@@ -614,14 +613,16 @@ section.instagram .feed {
 }
 section.instagram .feed a {
   width: 25%;
-  height: 350px;
-  display: block;
+  display: flex;
+    align-items: center;
+    justify-content: center;
   padding: 0;
   margin: 0;
 }
 section.instagram .feed a img{
   width: 100%;
-  height: 350px;
+  padding: 0;
+  margin: 0;
 }
 
 section.clients {
@@ -675,7 +676,7 @@ section.clients .texts {
 section.clients .texts .text{
   display: none;
   font-family: "Rubik";
-  font-size: 40px;
+  font-size: 30px;
   font-weight: 200;
   color: #5c5c5c;
 }
@@ -772,7 +773,7 @@ section.clients .client span.company {
   padding: 15px 15px 5px 15px;
   color: #ffffff;
   font-family: "Nevrada";
-  font-size: 36px;
+  font-size: 30px;
   font-weight: 100;
   line-height: 58px;
 }
@@ -1218,7 +1219,7 @@ section.contact .container {
 
 section.contact .container .map {
   width: 40%;
-  height: 757px;
+  height: 791px;
   background: #fff;
 }
 
@@ -1395,12 +1396,12 @@ section.contact .container form .info ul li a {
 
 section.contact .container form #response {
   width: 100%;
-  margin: 0px;
+  margin: 0px 10px;
 }
 
 section.contact .container form #response h1{
   text-transform: uppercase;
-  font-size: 22px;
+  font-size: 18px;
   display: block;
   font-family: "Rubik";
   font-weight: 400;
