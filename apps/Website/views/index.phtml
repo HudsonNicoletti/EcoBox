@@ -112,13 +112,21 @@
               cache: false,           //  Disale Cashing
               success: function( response )
               {
-                console.log(response);
-                $("#response h1").text(response.response);
+                var _text = $("#response h1");
+                _text.removeClass("animate__animated animate__bounceOut");
+                _text.addClass("animate__animated animate__bounceIn");
+                _text.text(response.response);
+
+                setTimeout(function(){
+                  _text.removeClass("animate__animated animate__bounceIn");
+                  _text.addClass("animate__animated animate__bounceOut");
+                }, 5000);
               }
           });
 
           event.preventDefault();
 });
+
   </script>
 
 </body>

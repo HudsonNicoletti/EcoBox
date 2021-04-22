@@ -95,11 +95,10 @@ nav .container  ul {
 }
 
 nav .container ul li {
-  padding: 6px;
   font-family: "Rubik";
-  font-weight: regular;
+  font-weight: 100;
   color: #ffffff;
-  letter-spacing: 250;
+  letter-spacing: 4px;
   text-transform: uppercase;
   padding: 6px;
   display: flex;
@@ -108,6 +107,7 @@ nav .container ul li {
   margin: 0 10px;
   transition: all 0.2s ease-in;
   border-bottom: 0px solid #faab4b;
+  text-align: center;
 }
 
 nav .container  ul li a {
@@ -116,7 +116,7 @@ nav .container  ul li a {
 }
 
 nav .container ul li.active {
-  font-weight: bold;
+  font-weight: 500;
   border-bottom: 4px solid #faab4b;
 }
 
@@ -129,9 +129,9 @@ nav .container  a.cta {
   display: block;
   padding: 10px 20px;
   font-family: "Rubik";
-  font-weight: bold;
+  font-weight: 500;
   color: #ffffff;
-  letter-spacing: 250;
+  letter-spacing: 4px;
   text-transform: uppercase;
   border: 4px solid #faab4b;
   decoration: none;
@@ -184,7 +184,8 @@ section.index > .hero h4 {
   text-transform: uppercase;
   margin: 0px;
   padding: 0px 0px 35px 0px;
-
+  font-weight:500;
+  letter-spacing: 2px;
   animation: fadeInLeft; /* referring directly to the animation's @keyframe declaration */
   animation-duration: 2s; /* don't forget to set a duration! */
 }
@@ -278,7 +279,8 @@ section.tabs .container .titles li {
   font-family: "Rubik";
   font-weight: regular;
   color: #ffffff;
-  letter-spacing: 250;
+
+  letter-spacing: 2px;
   text-transform: uppercase;
   padding: 40px 0;
   display: flex;
@@ -492,7 +494,7 @@ section.installation .container .pane.icons .icon:hover {
 }
 
 section.installation .container .pane.icons .icon img {
- width: 10vw;
+ width: 7vw;
  /* height: 150px; */
 }
 
@@ -827,11 +829,10 @@ footer .nav ul {
 }
 
 footer .nav ul li a{
-  padding: 6px;
   font-family: "Rubik";
-  font-weight: regular;
+  font-weight: 200;
   color: #ffffff;
-  letter-spacing: 250;
+  letter-spacing: 2px;
   text-transform: uppercase;
   display: flex;
   flex-direction: row;
@@ -1224,6 +1225,7 @@ section.contact .container .map {
 
 section.contact .container form {
   width: calc(60% - 30px);
+  height: calc(791px - 70px);
   display: flex;
   align-items: center;
   justify-content: space-between;
