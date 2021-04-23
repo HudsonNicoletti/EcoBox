@@ -724,20 +724,28 @@ section.clients .clients .client{
   cursor: pointer;
 }
 
-section.clients .clients .client.active .image:before , section.clients .clients .client:hover .image:before {
-   width: 150px;
-   height: 75px; /* as the half of the width */
-   border-top-left-radius: 81px;  /* 100px of height + 10px of border */
-   border-top-right-radius: 81px; /* 100px of height + 10px of border */
-   border: 6px solid #faab4b;
+section.clients .clients .client .image:before
+{
+  content: "";
+  width: 150px;
+  height: 75px; /* as the half of the width */
+  border-top-left-radius: 81px;  /* 100px of height + 10px of border */
+  border-top-right-radius: 81px; /* 100px of height + 10px of border */
+  border: 6px solid rgba(250,171,75,0.0);
+  border-bottom: 0;
+  transition: all 0.2s ease-in;
+  position: absolute;
+  top: 0;
+  left: -6px;
+}
+section.clients .clients .client.active .image:before ,
+section.clients .clients .client:hover .image:before {
+   border: 6px solid rgba(250,171,75,0.99);
    border-bottom: 0;
-   content: "";
-   position: absolute;
-   top: 0;
-   left: -6px;
 }
 
-section.clients .clients .client.active .image img , section.clients .clients .client:hover .image img{
+section.clients .clients .client.active .image img ,
+section.clients .clients .client:hover .image img{
    /* margin-top: 75px; */
 }
 
