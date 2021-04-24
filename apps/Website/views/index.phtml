@@ -85,6 +85,7 @@
         {
         }
     })).done(function(data){
+      $("#instagram-loading").hide();
       for (var i = 0; i < data.response.length; i++) {
         console.log(data.response[i]);
         _feed.append('<a target="_blank" href="'+data.response[i][1]+'" ><img src="'+data.response[i][0]+'" /></a>');
