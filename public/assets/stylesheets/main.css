@@ -13,6 +13,18 @@
   src: url("../fonts/AL_Nevrada_Personal_Use_Only.ttf");
 }
 
+@font-face {
+  font-family: "Elsie";
+  src: url("../fonts/Elsie-Regular.ttf");
+  font-weight: normal;
+}
+
+@font-face {
+  font-family: "Elsie";
+  src: url("../fonts/Elsie-Black.ttf");
+  font-weight: bold;
+}
+
 body , html {
   margin: 0px;
   padding: 0;
@@ -60,7 +72,7 @@ nav {
 }
 
 .left-align{
-  text-align: left !important;
+  text-align: justify !important;
 }
 
 nav.active,  nav[data-active='true']{
@@ -165,7 +177,7 @@ section.index > .hero {
   width: 75vw;
 }
 section.index > .hero h1 {
-  font-family: "Nevrada";
+  font-family: "Elsie";
   font-size: 116px;
   color: #ffffff;
   line-height: 115px;
@@ -316,7 +328,6 @@ section.tabs .container .contents li {
   font-family: "Rubik";
   font-weight: regular;
   letter-spacing: 250;
-  text-transform: uppercase;
   padding: 40px 0;
   display: none;
   flex-direction: row;
@@ -358,6 +369,8 @@ section.tabs .container .contents li .item p{
   font-family: "Rubik";
   font-weight: light;
   color: #5c5c5c;
+  text-align: left;
+  width: 75%;
 }
 
 section.tabs .blog {
@@ -423,7 +436,7 @@ section.installation {
 }
 
 section.installation h1 {
-  font-family: "Nevrada";
+  font-family: "Elsie";
   font-size: 46px;
   color: #ffffff;
   margin: 0px;
@@ -558,6 +571,7 @@ section.installation .container .pane.descriptions .description p {
   margin: 0px;
   display: block;
   padding: 10px 35px;
+  text-align: justify;
 }
 
 section.installation .container .pane.descriptions .description.des-1 {
@@ -658,7 +672,7 @@ section.clients {
 }
 
 section.clients h1 {
-  font-family: "Nevrada";
+  font-family: "Elsie";
   font-size: 46px;
   color: #5c5c5c;
   margin: 0px;
@@ -797,7 +811,7 @@ section.clients .client span.company {
   background-color: #294256;
   padding: 15px 15px 5px 15px;
   color: #ffffff;
-  font-family: "Nevrada";
+  font-family: "Elsie";
   font-size: 30px;
   font-weight: 100;
   line-height: 58px;
@@ -1204,7 +1218,7 @@ section.contact {
 }
 
 section.contact h1 {
-  font-family: "Nevrada";
+  font-family: "Elsie";
   font-size: 46px;
   line-height:30px;
   color: #ffffff;
