@@ -73,6 +73,25 @@
 
   <?php echo $this->assets->outputJs(); ?>
 
+  <script type="text/javascript">
+    var _feed = $("#instagram-feed");
+    $.when(
+    $.ajax({
+        url:  "/instagram",
+        type: "get",
+        dataType: "json",
+        cache: false,
+        success: function( response )
+        {
+        }
+    })).done(function(data){
+      for (var i = 0; i < data.response.length; i++) {
+        console.log(data.response[i]);
+        _feed.append('<a target="_blank" href="'+data.response[i][1]+'" ><img src="'+data.response[i][0]+'" /></a>');
+      }
+    });
+  </script>
+
   <script>
       mapboxgl.accessToken = 'pk.eyJ1IjoiaHVkc29ubmljb2xldHRpIiwiYSI6ImNrbm04enNyczBvZWUydnJ5bzBjcTB2NG4ifQ.HxFE07NlP1YEhi0gbWKd5w';
       var map = new mapboxgl.Map({

@@ -42,20 +42,32 @@ class IndexController extends ControllerBase
         $form->add($e);
       }
 
+    $this->view->form = $form;
+    $this->view->pick("index/index");
+  }
+
+  public function instagramAction(){
+    $this->response->setContentType("application/json");
+
     $instagram = $this->instagramImages();
 
-    $this->view->form = $form;
-    $this->view->instaPhotos = $this->photos;
-    $this->view->pick("index/index");
+    return $this->response->setJsonContent([
+      "response" =>  $this->photos
+    ]);
+    $this->response->send();
+    $this->view->setRenderLevel(View::LEVEL_ACTION_VIEW);
   }
 
   public function instagramImages()
   {
-    $medias = $this->insta->getCurrentTopMediasByTagName('ecoboxengenharia');
-    $count = (count($medias) >= 7 ? 8 : count($medias));
+    $medias = $this->insta->getMediasByTag('ecoboxengenharia',8);
 
-    for ($i=0; $i < $count ; $i++) {
-      array_push($this->photos, [ $medias[$i]->getImageHighResolutionUrl(), $medias[$i]->getLink() ]);
+    for ($i=0; $i < count($medias) ; $i++) {
+
+      $content = file_get_contents($medias[$i]->getImageHighResolutionUrl());
+      $base64 = 'data:image/jpg;base64,' . base64_encode($content);
+      // base64 encoding since image will not appear in html with link directly
+      array_push($this->photos, [ $base64, $medias[$i]->getLink()]);
     }
   }
 

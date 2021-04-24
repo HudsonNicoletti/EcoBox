@@ -7,6 +7,13 @@ $router->add("/contato/enviar", [
   'action'     => 'email'
 ])->via(["POST"]);
 
+$router->add("/instagram", [
+  "namespace"  => "Website\Controllers",
+  "module"     => "Website",
+  'controller' => 'index',
+  'action'     => 'instagram'
+])->via(["GET"]);
+
 $router->add("/blog", [
   "namespace"  => "Website\Controllers",
   "module"     => "Website",
