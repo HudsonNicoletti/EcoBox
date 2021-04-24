@@ -178,9 +178,9 @@ section.index > .hero {
 }
 section.index > .hero h1 {
   font-family: "Elsie";
-  font-size: 116px;
+  font-size: 100px;
   color: #ffffff;
-  line-height: 115px;
+  line-height: 100px;
   margin: 0px;
   padding: 10px 0px 0px 0px;
   position: relative;
@@ -815,6 +815,7 @@ section.clients .client span.company {
   font-size: 30px;
   font-weight: 100;
   line-height: 58px;
+  text-transform: uppercase;
 }
 
 .estimate a {
