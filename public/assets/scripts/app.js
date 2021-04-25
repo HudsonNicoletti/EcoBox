@@ -46,3 +46,8 @@ $('#contact').on("click",function(){
 
   scroll(0, offset);
 })
+$('#learn').on("click",function(){
+  var offset = ($("#install").offset().top - 90 );
+
+  scroll(0, offset);
+})
