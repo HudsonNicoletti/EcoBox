@@ -599,7 +599,7 @@ section.installation .container .pane.descriptions .description.active p {
 }
 section.installation .container .pane.descriptions .description p {
   font-family: "Rubik";
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 100;
   color: #ffffff;
   margin: 0px;
@@ -609,11 +609,11 @@ section.installation .container .pane.descriptions .description p {
 }
 
 section.installation .container .pane.descriptions .description.des-1 {
- background: linear-gradient(to right, rgba(44,74,111,0.75), rgba(44,74,111,0.75)), url(../images/rural.jpg) no-repeat ;
+ background: linear-gradient(to right, rgba(44,74,111,0.75), rgba(44,74,111,0.75)), url(../images/casa-painel.jpg) no-repeat ;
 }
 
 section.installation .container .pane.descriptions .description.des-2 {
- background: linear-gradient(to right, rgba(44,74,111,0.75), rgba(44,74,111,0.75)), url(../images/rural.jpg) no-repeat ;
+ background: linear-gradient(to right, rgba(44,74,111,0.75), rgba(44,74,111,0.75)), url(../images/comercio-painel.jpg) no-repeat ;
 }
 
 section.installation .container .pane.descriptions .description.des-3 {
@@ -621,15 +621,15 @@ section.installation .container .pane.descriptions .description.des-3 {
 }
 
 section.installation .container .pane.descriptions .description.des-4 {
- background: linear-gradient(to right, rgba(44,74,111,0.75), rgba(44,74,111,0.75)), url(../images/rural.jpg) no-repeat ;
+ background: linear-gradient(to right, rgba(44,74,111,0.75), rgba(44,74,111,0.75)), url(../images/gerador-energia-painel.jpg) no-repeat ;
 }
 
 section.installation .container .pane.descriptions .description.des-5 {
- background: linear-gradient(to right, rgba(44,74,111,0.75), rgba(44,74,111,0.75)), url(../images/rural.jpg) no-repeat ;
+ background: linear-gradient(to right, rgba(44,74,111,0.75), rgba(44,74,111,0.75)), url(../images/industria-painel.jpg) no-repeat ;
 }
 
 section.installation .container .pane.descriptions .description.des-6 {
- background: linear-gradient(to right, rgba(44,74,111,0.75), rgba(44,74,111,0.75)), url(../images/rural.jpg) no-repeat ;
+ background: linear-gradient(to right, rgba(44,74,111,0.75), rgba(44,74,111,0.75)), url(../images/engenharia-painel.jpg) no-repeat ;
 }
 
 section.instagram {
