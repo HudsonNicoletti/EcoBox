@@ -31,7 +31,7 @@
         <li class="<?php echo (($controllerName == "blog") ? "active" : ""); ?>"><a href="/blog">Blog</a></li>
         <li id="contact">Contato</li>
       </ul>
-      <a href="" class="cta">Simulação</a>
+      <a href="https://wa.me/+554333670559" class="cta">Simulação</a>
     </div>
   </nav>
 
@@ -88,7 +88,7 @@
       $("#instagram-loading").hide();
       for (var i = 0; i < data.response.length; i++) {
         console.log(data.response[i]);
-        _feed.append('<a target="_blank" href="'+data.response[i][1]+'" ><img src="'+data.response[i][0]+'" /></a>');
+        _feed.append('<a target="_blank" class="animate__animated animate__bounceIn" href="'+data.response[i][1]+'" ><img src="'+data.response[i][0]+'" /></a>');
       }
     });
   </script>

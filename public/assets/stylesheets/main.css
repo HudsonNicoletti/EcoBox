@@ -1024,9 +1024,10 @@ section.blog-posts .post .data {
   width: 50%;
   display: flex;
   align-items: flex-start;
-  justify-content: flex-start;
+  justify-content: space-between;
   flex-direction: column;
   position: relative;
+  height:400px;
 }
 
 section.blog-posts .post .data h1{
@@ -1051,7 +1052,7 @@ section.blog-posts .post .data p{
   font-family: "Rubik";
   font-weight: 100;
   color: #5c5c5c;
-
+  flex-grow: 1;
   font-size: 14px;
 }
 
@@ -1083,9 +1084,8 @@ section.blog-posts .post .data p {
 padding: 0 20px 0 0;
 }
 
-section.blog-posts .post:nth-of-type(odd) .data h1 ,
-section.blog-posts .post:nth-of-type(odd) .data small,
-section.blog-posts .post:nth-of-type(odd) .data p {
+section.blog-posts .post:nth-of-type(odd) .data {
+  width: calc(50% - 20px);
   padding: 0 0 0 20px;
 }
 
