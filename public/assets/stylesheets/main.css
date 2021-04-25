@@ -202,7 +202,7 @@ section.index #bg3
 }
 section.index #bg4
 {
-  background: linear-gradient(to right, rgba(44,74,111,0.20), rgba(44,74,111,0.20)), url(../images/parallax/4.png) no-repeat top center ;
+  background: linear-gradient(to right, rgba(44,74,111,0.20), rgba(44,74,111,0.20)), url(../images/parallax/4.png) no-repeat bottom center ;
 }
 
 section.index > .hero {
