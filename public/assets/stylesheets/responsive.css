@@ -11,7 +11,7 @@
 
   section.index {
     height: 120vh !important;
-    background: linear-gradient(to right, rgba(44,74,111,0.50), rgba(44,74,111,0.50)), url(../images/parallax-foto.jpg) no-repeat top center ;
+    background: linear-gradient(to right, rgba(44,74,111,0.50), rgba(44,74,111,0.50)), url(../images/parallax-foto.jpg) no-repeat bottom center ;
   }
   section.index #bg1,
   section.index #bg2,
