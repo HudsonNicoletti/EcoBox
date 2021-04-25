@@ -29,6 +29,7 @@ body , html {
   margin: 0px;
   padding: 0;
   width: 100vw;
+  overflow-x: hidden;
 }
 
 .whatsapp {
