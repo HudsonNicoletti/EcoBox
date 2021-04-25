@@ -10,7 +10,14 @@
   }
 
   section.index {
-    
+    height: 120vh !important;
+    background: linear-gradient(to right, rgba(44,74,111,0.50), rgba(44,74,111,0.50)), url(../images/parallax-foto.jpg) no-repeat top center ;
+  }
+  section.index #bg1,
+  section.index #bg2,
+  section.index #bg3,
+  section.index #bg4 {
+  background: none !important;
   }
   section.index > .hero {
     margin-top: 0 !important;
@@ -23,6 +30,10 @@
 
   section.index > .hero p {
     width: 80% !important;
+  }
+
+  section.tabs {
+    padding: 50px 0 !important;
   }
 
   section.tabs .container .titles {
