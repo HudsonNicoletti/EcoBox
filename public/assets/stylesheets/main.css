@@ -160,17 +160,47 @@ nav .container a.cta:hover {
 section.index {
   width: 100vw;
   height: 100vh;
-  background: linear-gradient(to right, rgba(44,74,111,0.75), rgba(44,74,111,0.75)), url(../images/parallax-foto.jpg) no-repeat top center ;
+  /* background: linear-gradient(to right, rgba(44,74,111,0.75), rgba(44,74,111,0.75)), url(../images/parallax-foto.jpg) no-repeat top center ; */
   background-attachment: fixed;
   background-position: center;
   background-size: cover;
   margin: 0;
   padding: 0;
-
+  position: relative;
   display: flex;
   align-items: center;
   justify-content:center;
   flex-direction: row;
+  overflow: hidden;
+}
+
+section.index #bg1,
+section.index #bg2,
+section.index #bg3,
+section.index #bg4 {
+  position: absolute;
+  height: 100vh;
+  width: 100vw;
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+}
+
+section.index #bg1
+{
+  background: linear-gradient(to right, rgba(44,74,111,0.20), rgba(44,74,111,0.20)), url(../images/parallax/1.png) no-repeat top center ;
+}
+section.index #bg2
+{
+  background: linear-gradient(to right, rgba(44,74,111,0.20), rgba(44,74,111,0.20)), url(../images/parallax/2.png) no-repeat top center ;
+}
+section.index #bg3
+{
+  background: linear-gradient(to right, rgba(44,74,111,0.20), rgba(44,74,111,0.20)), url(../images/parallax/3.png) no-repeat top center ;
+}
+section.index #bg4
+{
+  background: linear-gradient(to right, rgba(44,74,111,0.20), rgba(44,74,111,0.20)), url(../images/parallax/4.png) no-repeat top center ;
 }
 
 section.index > .hero {
@@ -1021,13 +1051,13 @@ section.blog-posts .post:nth-of-type(odd) {
 }
 
 section.blog-posts .post .data {
-  width: 50%;
+  width: calc(50% - 20px);
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   flex-direction: column;
   position: relative;
-  height:400px;
+  height: 400px;
 }
 
 section.blog-posts .post .data h1{
@@ -1085,7 +1115,9 @@ padding: 0 20px 0 0;
 }
 
 section.blog-posts .post:nth-of-type(odd) .data {
-  width: calc(50% - 20px);
+  padding: 0 0 0 20px;
+}
+section.blog-posts .post:nth-of-type(even) .data {
   padding: 0 0 0 20px;
 }
 

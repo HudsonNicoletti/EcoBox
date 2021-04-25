@@ -19,6 +19,7 @@ class ControllerBase extends Controller
     ->addCss('https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.css')
     ->addJs('assets/scripts/jquery.min.js')
     ->addJs("https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.js",false)
+    ->addJs("assets/scripts/jquery.paroller.min.js",false)
     ->addJs('assets/scripts/scroll.js')
     ->addJs('assets/scripts/app.js');
 
