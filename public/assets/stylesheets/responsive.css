@@ -71,6 +71,10 @@
     width: 50% !important;
   }
 
+  section.clients .clients {
+    width: 94vw !important;
+  }
+
   section.clients .clients .client .image{
     width: 90px !important;
     height: 90px !important;

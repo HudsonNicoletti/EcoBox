@@ -739,7 +739,7 @@ section.clients .texts {
 section.clients .texts .text{
   display: none;
   font-family: "Rubik";
-  font-size: 30px;
+  font-size: 24px;
   font-weight: 200;
   color: #5c5c5c;
 }
@@ -821,6 +821,8 @@ section.clients .client span.name {
     font-weight: bold;
     color: #5c5c5c;
     padding-top: 4px;
+
+    text-align: center;
 }
 
 section.clients .client span.company {
@@ -829,6 +831,8 @@ section.clients .client span.company {
     font-weight: 100;
     color: #5c5c5c;
     padding-top: 4px;
+
+    text-align: center;
 }
 
 .estimate {
