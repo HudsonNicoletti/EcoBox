@@ -27,3 +27,24 @@ $router->add("/blog/{slug:[a-zA-Z0-9\_\-]+}", [
   'controller' => 'blog',
   'action'     => 'blogpost'
 ]);
+
+$router->add("/admin", [
+  "namespace"  => "Website\Controllers",
+  "module"     => "Website",
+  'controller' => 'admin',
+  'action'     => ($active_session) ? "dashboard" : "index"
+]);
+
+$router->add("/admin/login", [
+  "namespace"  => "Website\Controllers",
+  "module"     => "Website",
+  'controller' => 'admin',
+  'action'     => 'login'
+])->via(["POST"]);
+
+$router->add("/admin/logout", [
+  "namespace"  => "Website\Controllers",
+  "module"     => "Website",
+  'controller' => 'admin',
+  'action'     => 'logout'
+]);

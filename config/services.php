@@ -15,7 +15,7 @@ use Phalcon\Mvc\Dispatcher\Exception as DispatchException,
     Phalcon\DI\FactoryDefault,
     Phalcon\Mvc\Router,
     Phalcon\Dispatcher;
-    
+
 use PHPMailer\PHPMailer\PHPMailer;
 use Phpfastcache\Helper\Psr16Adapter;
 
@@ -139,8 +139,12 @@ $di['insta'] = function () use ($cf) {
 };
 
 #    Registering a router
-$di['router'] = function () {
+$di['router'] = function () use ($di){
     $router = new Router();
+
+    # check if login session is active
+    $session = $di['session'];
+    $active_session = $session->has("ecobox_session");
 
     $router->setDefaultModule('Website');
     $router->setDefaultNamespace('Website\Controllers');
