@@ -13,15 +13,15 @@ class ControllerBase extends Controller
   public function initialize()
   {
     $this->assets
-    ->addCss('assets/stylesheets/animate.css')
-    ->addCss('assets/stylesheets/responsive.css')
-    ->addCss('assets/stylesheets/main.css')
+    ->addCss('/assets/stylesheets/animate.css')
+    ->addCss('/assets/stylesheets/responsive.css')
+    ->addCss('/assets/stylesheets/main.css')
     ->addCss('https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.css')
-    ->addJs('assets/scripts/jquery.min.js')
+    ->addJs('/assets/scripts/jquery.min.js')
     ->addJs("https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.js",false)
-    ->addJs("assets/scripts/jquery.paroller.min.js",false)
-    ->addJs('assets/scripts/scroll.js')
-    ->addJs('assets/scripts/app.js');
+    ->addJs("/assets/scripts/jquery.paroller.min.js",false)
+    ->addJs('/assets/scripts/scroll.js')
+    ->addJs('/assets/scripts/app.js');
 
   }
 

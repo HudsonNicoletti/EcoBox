@@ -73,6 +73,7 @@
 
   <?php echo $this->assets->outputJs(); ?>
 
+  <?php  if($controllerName == "" || $controllerName == "index"): ?>"
   <script type="text/javascript">
   $('#bg1').paroller();
   $('#bg2').paroller();
@@ -92,7 +93,6 @@
     })).done(function(data){
       $("#instagram-loading").hide();
       for (var i = 0; i < data.response.length; i++) {
-        console.log(data.response[i]);
         _feed.append('<a target="_blank" class="animate__animated animate__bounceIn" href="'+data.response[i][1]+'" ><img src="'+data.response[i][0]+'" /></a>');
       }
     });
@@ -111,6 +111,7 @@
     .setLngLat([-51.161120,-23.343770])
     .addTo(map);
   </script>
+
 
   <script type="text/javascript">
   $("[data-ajaxForm='true']").submit(function(){
@@ -137,6 +138,7 @@
               cache: false,           //  Disale Cashing
               success: function( response )
               {
+
                 var _text = $("#response h1");
                 _text.removeClass("animate__animated animate__bounceOut");
                 _text.addClass("animate__animated animate__bounceIn");
@@ -153,6 +155,10 @@
 });
 
   </script>
+
+
+
+<?php endif; ?>
 
 </body>
 </html>

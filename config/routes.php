@@ -36,15 +36,15 @@ $router->add("/admin", [
 ]);
 
 $router->add("/admin/login", [
-  "namespace"  => "Website\Controllers",
-  "module"     => "Website",
-  'controller' => 'admin',
+  "namespace"  => "Api\Controllers",
+  "module"     => "Api",
+  'controller' => 'login',
   'action'     => 'login'
-])->via(["POST"]);
+]);
 
 $router->add("/admin/logout", [
-  "namespace"  => "Website\Controllers",
-  "module"     => "Website",
-  'controller' => 'admin',
+  "namespace"  => "Api\Controllers",
+  "module"     => "Api",
+  'controller' => 'login',
   'action'     => 'logout'
 ]);

@@ -6,9 +6,7 @@ use Phalcon\Mvc\Controller;
 
 class ControllerBase extends Controller
 {
-  protected $flags = [
-    "data" => false
-  ];
+  protected $flags = [];
 
   public function initialize()
   {

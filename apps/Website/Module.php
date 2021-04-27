@@ -16,10 +16,7 @@ class Module
 
     $loader->registerNamespaces([
       'Website\Controllers' => __DIR__ . '/controllers/',
-
-      // using namespace for API folder so we dont need to have multiple copies for one application
-      'Api\Controllers'     => __DIR__ . '/../Api/controllers/',
-      'Api\Models'          => __DIR__ . '/../Api/models/',
+      'Website\Models' => __DIR__ . '/models/',
     ]);
 
     $loader->register();

@@ -1,12 +1,10 @@
 <?php
 namespace Api\Controllers;
 
-use Api\Models\Users    as Users,
-    Api\Models\UserInfo as UserInfo,
-    Api\Models\OAuthClients as OAuthClients;
+use Api\Models\Users    as Users;
 
 
-class AdminController extends ControllerBase
+class LoginController extends ControllerBase
 {
   /*
   *  Handles login request ,checks if the request is valid
@@ -19,7 +17,7 @@ class AdminController extends ControllerBase
   *
   *  @return JSON Returns flags if wass a success or an error for Ajax
   */
-  public function LoginAction()
+  public function loginAction()
   {
     $this->response->setContentType("application/json");  # set response type of json for ajax                  # use custom functions
 
@@ -30,24 +28,24 @@ class AdminController extends ControllerBase
     try
     {
       if(!$this->request->isPost()):                            # Accept only POST request
-        throw new Exception("Invalid Request") ;                # throws exception if not POST request
+        throw new \Exception("Invalid Request") ;                # throws exception if not POST request
 
       elseif(!$user->_):                                        # checks if user does not exist
-        throw new Exception("Usuario Invalido") ;                # throws exception if user does not exist
+        throw new \Exception("Usuário Inválido") ;                # throws exception if user does not exist
 
       elseif(!password_verify( $password , $user->password )):  # checks if password input is invalid
-        throw new Exception("Senha Invalida") ;                  # throws exception if password is invalid
+        throw new \Exception("Senha Inválida") ;                  # throws exception if password is invalid
 
       elseif(!$this->security->checkToken()):                   # checks if CSRF token is invalid
-        throw new Exception("Invalid Token") ;                  # throws exception if CSRF token is invalid
+        throw new \Exception("Invalid Token") ;                  # throws exception if CSRF token is invalid
 
       else:
 
         $this->session->set("ecobox_session", $user->_);   # start a session with user id
 
-        $this->flags['data'] = [                                # returns flags for ajax
-          'status'    =>  true,                                 # set status to True since no exception was triggered
-          'message'   =>  "Bem-Vindo, {$user->name} !"          # set wellcome message to user
+        $this->flags= [                                # returns flags for ajax
+          'response' =>  "Bem-Vindo, {$user->name} !" ,
+          'redirect' => "/admin"        # set wellcome message to user
         ];
 
       endif;
@@ -55,9 +53,8 @@ class AdminController extends ControllerBase
     }
     catch(\Exception $e)
     {
-      $this->flags['data'] = [            # returns flags for ajax
-        'status'  => false,               # set status to False since an exception was triggered
-        'message' => $e->getMessage(),    # sets exception message
+      $this->flags = [            # returns flags for ajax
+        'response' => $e->getMessage(),    # sets exception message
       ];
     }
 

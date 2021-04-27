@@ -7,6 +7,8 @@
 use Phalcon\Mvc\Dispatcher\Exception as DispatchException,
     Phalcon\Session\Adapter\Stream as SessionAdapter,
     Phalcon\Session\Manager as SessionManager,
+    Phalcon\Db,
+    Phalcon\Db\Exception,
     Phalcon\Db\Adapter\Pdo\Mysql as DbAdapter,
     Phalcon\Mvc\Dispatcher as PhDispatcher,
     Phalcon\Events\Manager as EventsManager,
@@ -25,22 +27,22 @@ use Phpfastcache\Helper\Psr16Adapter;
 $di = new FactoryDefault();
 $cf = (Object)json_decode(file_get_contents( __DIR__ . "/../config/config.json"));
 
-
-
 /**
   * Here we initiate the database configuration
 **/
 $di['db'] = function() use ($cf) {
 
-    return new DbAdapter([
+    $connection = new DbAdapter([
       "host"      => $cf->database->host,
       "username"  => $cf->database->username,
       "password"  => $cf->database->password,
-      "dbname"    => $cf->database->dbname,
-      "charset"   => $cf->database->charset
+      "dbname"    => $cf->database->dbname
     ]);
 
+   return $connection;
 };
+
+
 
 #    The URL component is used to generate all kinds of URLs in the application
 $di['url'] = function () {
