@@ -48,3 +48,10 @@ $router->add("/admin/logout", [
   'controller' => 'login',
   'action'     => 'logout'
 ]);
+
+$router->add("/admin/blog", [
+  "namespace"  => "Website\Controllers",
+  "module"     => "Website",
+  'controller' => 'admin',
+  'action'     => "blog"
+]);

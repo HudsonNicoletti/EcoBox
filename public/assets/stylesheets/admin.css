@@ -230,3 +230,31 @@ section.login .container form #response h1{
   padding: 0px 0px;
   margin: 0;
 }
+
+section.login a.box {
+  font-family: "Rubik";
+  font-size: 20px;
+  font-weight: 100;
+  color: #ffffff;
+  margin: 0px;
+  padding: 20px 50px;
+  display: block;
+  text-align: center;
+  background-color: rgba(44, 74, 111, 1.0);
+  text-decoration: none;
+  width: 25%;
+  margin: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease-in;
+}
+
+section.login a.box:hover {
+ background-color: rgba(44, 74, 111, 0.9);
+}
+
+section.login .dashboard {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -10,6 +10,7 @@ class ControllerBase extends Controller
 
   public function initialize()
   {
+    
   }
 
   protected function isEmail($e)

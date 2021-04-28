@@ -9,6 +9,15 @@ use Phalcon\Forms\Form,
 
 class AdminController extends ControllerBase
 {
+  public function onConstruct()
+  {
+    if( !$this->session->has("ecobox_session") && $this->router->getControllerName() == 'admin' && $this->router->getActionName() != "index")
+    {
+      $this->response->redirect("/admin/logout");
+    }
+
+  }
+
   public function IndexAction()
   {
     $this->assets
@@ -47,6 +56,14 @@ class AdminController extends ControllerBase
     ->addCss('/assets/stylesheets/admin.css')
     ->addJs('/assets/scripts/admin.js');
     $this->view->pick("admin/dashboard");
+  }
+
+  public function BlogAction()
+  {
+    $this->assets
+    ->addCss('/assets/stylesheets/admin.css')
+    ->addJs('/assets/scripts/admin.js');
+    $this->view->pick("admin/blog");
   }
 
 
