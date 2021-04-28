@@ -8,18 +8,19 @@
   </div>
 
 
-  <?php for ($i=0; $i < 5; $i++): ?>
+  <?php for ($i=0; $i < count($posts); $i++): ?>
     <div class="post">
 
       <div class="data">
-        <h1>Mitos e Verdades quando o assunto é energia solar</h1>
-        <small>por <b>joão luiz dória</b> - 11 de Abril de 2021</small>
-        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ex alias eaque quo quisquam dolorem. Vitae a, id eius. Libero distinctio voluptatem numquam laborum illum nihil accusantium maxime nisi, voluptatibus impedit.</p>
+        <h1><?php echo $posts[$i]->title; ?></h1>
+        <small>públicado - <b><?php echo $formatter->format(new \Datetime($posts[$i]->date)); ?></b></small>
 
-        <a href="/blog/" class="more"> Ler Tudo</a>
+        <p><?php echo substr(strip_tags($posts[$i]->text), 0 , 500); ?> ... Continue Lendo ...</p>
+
+        <a href="/blog/<?php echo $posts[$i]->slug; ?>" class="more"> Ler Tudo</a>
       </div>
 
-      <img src="https://via.placeholder.com/250" alt="">
+      <img src="/assets/images/blog/<?php echo $posts[$i]->image; ?>" alt="">
 
     </div>
   <?php endfor; ?>

@@ -73,7 +73,7 @@
 
   <?php echo $this->assets->outputJs(); ?>
 
-  <?php  if($controllerName == "" || $controllerName == "index"): ?>"
+  <?php  if($controllerName == "" || $controllerName == "index"): ?>
   <script type="text/javascript">
   $('#bg1').paroller();
   $('#bg2').paroller();
@@ -159,6 +159,13 @@
 
 
 <?php endif; ?>
-
+<?php  if($controllerName == "blog"): ?>
+<script type="text/javascript">
+  $('[data-search]').filtr({
+    target : ".post", // Object to be filterd
+    caseSensitive : false // Filter strictly  ( true || false , default is false )\
+  });
+</script>
+<?php endif; ?>
 </body>
 </html>
