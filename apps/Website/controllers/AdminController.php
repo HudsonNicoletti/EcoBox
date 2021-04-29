@@ -2,6 +2,8 @@
 
 namespace Website\Controllers;
 
+use Api\Models\Blog    as Blog;
+
 use Phalcon\Forms\Form,
     Phalcon\Forms\Element\Text,
     Phalcon\Forms\Element\Password,
@@ -60,6 +62,9 @@ class AdminController extends ControllerBase
 
   public function BlogAction()
   {
+    $posts = Blog::find();
+    $this->view->posts = $posts;
+
     $this->assets
     ->addCss('/assets/stylesheets/admin.css')
     ->addJs('/assets/scripts/admin.js');

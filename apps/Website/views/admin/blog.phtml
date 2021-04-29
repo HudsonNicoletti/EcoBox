@@ -8,13 +8,19 @@
   <div class="container">
 
     <div class="dashboard">
-    <a class="box" href="/admin/blog" >
-      Gerencie o Blog
-    </a>
 
-    <a class="box" href="/admin/forms" >
-      Gerencie Lista de Formulários
-    </a></div>
+      <ul>
+        <?php for ($i=0; $i < count($posts); $i++): ?>
+        <li>
+          <img src="/assets/images/blog/<?php echo $posts[$i]->image; ?>" alt="">
+          <span><?php echo $posts[$i]->title; ?></span>
+          <a href="/blog/edit/<?php echo $posts[$i]->slug; ?>" class="edit"> Editar </a>
+          <a href="/blog/remove/<?php echo $posts[$i]->slug; ?>" class="remove" > Remover </a>
+        </li>
+        <?php endfor; ?>
+      </ul>
+
+    </div>
 
   </div>
 

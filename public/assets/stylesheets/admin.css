@@ -258,3 +258,68 @@ section.login .dashboard {
   align-items: center;
   justify-content: center;
 }
+
+section.login .dashboard ul{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  list-style: none;
+  flex-direction: column;
+}
+
+section.login .dashboard ul li{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: row;
+  background-color: rgba(44, 74, 111, 1.0);
+  height: 100px;
+  position: relative;
+  margin: 10px 0 ;
+}
+section.login .dashboard ul li span {
+  font-family: "Rubik";
+  color: #ffffff;
+  padding: 5px 20px;
+  flex: 1;
+}
+
+section.login .dashboard ul li a.edit {
+  height: calc(100% - 8px );
+  background-color: rgba(255,255,255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 30px;
+  font-family: "Rubik";
+  color: #000000;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+
+  border: 4px solid rgba(44, 74, 111, 0.0);
+}
+
+section.login .dashboard ul li a.remove {
+  height: calc(100% - 8px );
+  background-color: rgba(153,45,34, 1.0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+  font-family: "Rubik";
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+  border: 4px solid rgba(44, 74, 111, 0.0);
+}
+section.login .dashboard ul li a:hover {
+  border: 4px solid rgba(44, 74, 111, 1.0);
+}
+section.login .dashboard ul li img {
+  height: 100%;
+  width: 100px;
+}
