@@ -59,7 +59,7 @@ section.login .container form {
 }
 
 section.login .container form .item{
-  width: 50%;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -71,7 +71,7 @@ section.login .container form label span{
 }
 
 section.login .container form .item input{
-  width: 100%;
+  width: 100% ;
   padding: 10px 5px;
   background: rgba(44,74,111, 1.0);
   border: 4px solid #f3a54f;
@@ -322,4 +322,20 @@ section.login .dashboard ul li a:hover {
 section.login .dashboard ul li img {
   height: 100%;
   width: 100px;
+}
+
+
+section.login .crumbs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: row;
+  width: 100%;
+}
+
+section.login .crumbs a {
+  text-decoration: none;
+  font-family: "Rubik";
+  padding: 15px;
 }

@@ -4,12 +4,23 @@ $("[data-ajaxForm='true']").submit(function(){
         action  = $this.attr("action"),
         method  = $this.attr("method")
         inputs  = $this.find("input:not(:file):not(:submit) , textarea"),
+        files   = $this.find("input[type=file]"),
         content = new FormData(  );
 
         //  Loop & append inputs
         for( var i = 0;  i < inputs.length ; ++i )
         {
             content.append( $(inputs[i]).attr("name") , $(inputs[i]).val() ); // Add all fields automatic
+        }
+
+        if( files.length  ) {
+            for( var i = 0;  i < files.length ; ++i )
+            {
+                if(files[i].files[i] != undefined)
+                {
+                    content.append(files.eq(i).attr("name"), files[i].files[i], files[i].files[i].name );// add files if exits
+                }
+            }
         }
 
         //  Submit data

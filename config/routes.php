@@ -55,3 +55,18 @@ $router->add("/admin/blog", [
   'controller' => 'admin',
   'action'     => "blog"
 ]);
+
+
+$router->add("/admin/blog/new", [
+  "namespace"  => "Website\Controllers",
+  "module"     => "Website",
+  'controller' => 'admin',
+  'action'     => "newPost"
+]);
+
+$router->add("/admin/blog/create", [
+  "namespace"  => "Api\Controllers",
+  "module"     => "Api",
+  'controller' => 'blog',
+  'action'     => "newPost"
+])->via(["POST"]);

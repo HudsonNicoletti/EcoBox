@@ -7,6 +7,8 @@ use Api\Models\Blog    as Blog;
 use Phalcon\Forms\Form,
     Phalcon\Forms\Element\Text,
     Phalcon\Forms\Element\Password,
+    Phalcon\Forms\Element\Textarea,
+    Phalcon\Forms\Element\File,
     Phalcon\Forms\Element\Hidden;
 
 class AdminController extends ControllerBase
@@ -69,6 +71,45 @@ class AdminController extends ControllerBase
     ->addCss('/assets/stylesheets/admin.css')
     ->addJs('/assets/scripts/admin.js');
     $this->view->pick("admin/blog");
+  }
+
+  public function newPostAction()
+  {
+    $this->assets
+    ->addCss('/assets/stylesheets/admin.css')
+    ->addJs('https://cdn.ckeditor.com/ckeditor5/27.1.0/classic/ckeditor.js')
+    ->addJs('/assets/scripts/admin.js');
+
+    $form = new Form();
+
+    $element['security'] = new Hidden( "security" ,[
+      'name'  => $this->security->getTokenKey(),
+      'value' => $this->security->getToken()
+    ]);
+
+    $element['title'] = new Text( "title" ,[
+      'required' => true,
+      'name' => 'title'
+    ]);
+
+    $element['file'] = new File( "file" ,[
+      'required' => true,
+      'name' => 'file'
+    ]);
+
+    $element['text'] = new Textarea( "text" ,[
+      'required' => true,
+      'name' => 'text',
+      'id' => 'ckeditor'
+    ]);
+
+    foreach ($element as $e)
+    {
+      $form->add($e);
+    }
+
+    $this->view->form = $form;
+    $this->view->pick("admin/new");
   }
 
 
