@@ -167,5 +167,34 @@ class AdminController extends ControllerBase
     $this->view->pick("admin/edit");
   }
 
+  public function removePostAction()
+  {
+    $this->assets
+    ->addCss('/assets/stylesheets/admin.css')
+    ->addJs('/assets/scripts/admin.js');
+
+    $post = Blog::findFirstBySlug($this->dispatcher->getParam("slug"));
+
+    $form = new Form();
+
+    $element['security'] = new Hidden( "security" ,[
+      'name'  => $this->security->getTokenKey(),
+      'value' => $this->security->getToken()
+    ]);
+
+    $element['slug'] = new Hidden( "slug" ,[
+      'name'  => "slug",
+      'value' => $post->slug
+    ]);
+
+    foreach ($element as $e)
+    {
+      $form->add($e);
+    }
+
+    $this->view->form = $form;
+    $this->view->pick("admin/remove");
+  }
+
 
 }

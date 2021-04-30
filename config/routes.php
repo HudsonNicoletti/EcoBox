@@ -86,3 +86,19 @@ $router->add("/admin/blog/update", [
   'controller' => 'blog',
   'action'     => "updatePost"
 ])->via(["POST"]);
+
+
+$router->add("/admin/blog/remove/{slug:[a-zA-Z0-9\_\-]+}", [
+  "namespace"  => "Website\Controllers",
+  "module"     => "Website",
+  'controller' => 'admin',
+  'action'     => 'removepost'
+]);
+
+
+$router->add("/admin/blog/delete", [
+  "namespace"  => "Api\Controllers",
+  "module"     => "Api",
+  'controller' => 'blog',
+  'action'     => "deletePost"
+])->via(["POST"]);
