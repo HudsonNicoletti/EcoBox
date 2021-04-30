@@ -102,3 +102,11 @@ $router->add("/admin/blog/delete", [
   'controller' => 'blog',
   'action'     => "deletePost"
 ])->via(["POST"]);
+
+
+$router->add("/admin/forms", [
+  "namespace"  => "Website\Controllers",
+  "module"     => "Website",
+  'controller' => 'admin',
+  'action'     => "forms"
+]);

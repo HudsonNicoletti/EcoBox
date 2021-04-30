@@ -196,5 +196,11 @@ class AdminController extends ControllerBase
     $this->view->pick("admin/remove");
   }
 
-
+  public function FormsAction()
+  {
+    $this->assets
+    ->addCss('/assets/stylesheets/admin.css')
+    ->addJs('/assets/scripts/admin.js');
+    $this->view->pick("admin/forms");
+  }
 }
