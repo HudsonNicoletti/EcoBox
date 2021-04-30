@@ -117,5 +117,55 @@ class AdminController extends ControllerBase
     $this->view->pick("admin/new");
   }
 
+  public function editPostAction()
+  {
+    $this->assets
+    ->addCss('/assets/stylesheets/admin.css')
+    ->addCss('https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css')
+    ->addCss('https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.css')
+    ->addJs('https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js')
+    ->addJs('https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.js')
+    ->addJs('/assets/scripts/admin.js');
+
+    $post = Blog::findFirstBySlug($this->dispatcher->getParam("slug"));
+
+    $form = new Form();
+
+    $element['security'] = new Hidden( "security" ,[
+      'name'  => $this->security->getTokenKey(),
+      'value' => $this->security->getToken()
+    ]);
+
+    $element['slug'] = new Hidden( "slug" ,[
+      'name'  => "slug",
+      'value' => $post->slug
+    ]);
+
+    $element['title'] = new Text( "title" ,[
+      'required' => true,
+      'name' => 'title',
+      'value' => $post->title
+    ]);
+
+    $element['file'] = new File( "file" ,[
+      'name' => 'file'
+    ]);
+
+    $element['text'] = new Textarea( "text" ,[
+      'required' => true,
+      'name' => 'text',
+      'id' => 'ckeditor',
+      'value' => $post->text
+    ]);
+
+    foreach ($element as $e)
+    {
+      $form->add($e);
+    }
+
+    $this->view->form = $form;
+    $this->view->pick("admin/edit");
+  }
+
 
 }

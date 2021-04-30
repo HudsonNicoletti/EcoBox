@@ -70,3 +70,19 @@ $router->add("/admin/blog/create", [
   'controller' => 'blog',
   'action'     => "newPost"
 ])->via(["POST"]);
+
+
+$router->add("/admin/blog/edit/{slug:[a-zA-Z0-9\_\-]+}", [
+  "namespace"  => "Website\Controllers",
+  "module"     => "Website",
+  'controller' => 'admin',
+  'action'     => 'editpost'
+]);
+
+
+$router->add("/admin/blog/update", [
+  "namespace"  => "Api\Controllers",
+  "module"     => "Api",
+  'controller' => 'blog',
+  'action'     => "updatePost"
+])->via(["POST"]);

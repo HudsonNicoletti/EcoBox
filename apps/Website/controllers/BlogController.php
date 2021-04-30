@@ -37,6 +37,5 @@ class BlogController extends ControllerBase
     $this->view->post = $posts;
     $this->view->pick("blog/post");
 
-
   }
 }
