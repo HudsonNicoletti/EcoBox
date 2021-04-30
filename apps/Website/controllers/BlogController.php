@@ -17,7 +17,9 @@ class BlogController extends ControllerBase
 
   public function IndexAction()
   {
-    $posts = Blog::find();
+    $posts = Blog::find([
+      "order" => "date DESC"
+    ]);
 
     $this->assets->addJs("/assets/scripts/fltr.js");
 

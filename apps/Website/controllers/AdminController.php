@@ -64,7 +64,9 @@ class AdminController extends ControllerBase
 
   public function BlogAction()
   {
-    $posts = Blog::find();
+    $posts = Blog::find([
+      "order" => "date DESC"
+    ]);
     $this->view->posts = $posts;
 
     $this->assets
@@ -77,7 +79,10 @@ class AdminController extends ControllerBase
   {
     $this->assets
     ->addCss('/assets/stylesheets/admin.css')
-    ->addJs('https://cdn.ckeditor.com/ckeditor5/27.1.0/classic/ckeditor.js')
+    ->addCss('https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css')
+    ->addCss('https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.css')
+    ->addJs('https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js')
+    ->addJs('https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.js')
     ->addJs('/assets/scripts/admin.js');
 
     $form = new Form();

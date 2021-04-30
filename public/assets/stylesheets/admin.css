@@ -64,6 +64,7 @@ section.login .container form .item{
   align-items: center;
   justify-content: flex-start;
   flex-wrap: wrap;
+  position: relative;
 }
 
 section.login .container form label span{
@@ -93,6 +94,11 @@ section.login .container form .item textarea {
   font-weight: 400;
   resize: none;
   min-height: 150px;
+}
+
+.note-editor{
+  width: 100%;
+  padding: 10px 5px;
 }
 
 section.login .container form .item span{

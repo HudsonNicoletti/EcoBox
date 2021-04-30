@@ -11,7 +11,7 @@ class BlogController extends ControllerBase
     $this->response->setContentType("application/json");  # set response type of json for ajax                  # use custom functions
 
     $title   = $this->request->getPost("title","string");
-    $text   = $this->request->getPost("text","string");
+    $text   = $this->request->getPost("text");
 
     try
     {

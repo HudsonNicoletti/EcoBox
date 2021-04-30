@@ -15,6 +15,7 @@
     <form action="/admin/blog/create" method="post" charset="utf-8" data-ajaxForm='true'>
       <div class="item"><span>Título</span> <?php echo $form->render("title"); ?> </div>
       <div class="item"><span>Imagem</span> <?php echo $form->render("file"); ?></div>
+      <div id="toolbar"></div>
       <div class="item"><span>Texto</span> <?php echo $form->render("text"); ?></div>
       <div class="wrapper">
 
@@ -32,7 +33,3 @@
   </div>
 
 </section>
-
-<script>
-  ClassicEditor.create( document.querySelector( '#ckeditor' ) )
-</script>

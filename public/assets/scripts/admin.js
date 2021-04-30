@@ -56,3 +56,16 @@ $("[data-ajaxForm='true']").submit(function(){
         event.preventDefault();
         return false;
 });
+
+$("#ckeditor").summernote({
+  height: 150,
+  toolbar: [
+          ['font', ['bold', 'underline', 'clear']],
+          ['insert', ['link']]
+        ],
+  callbacks: {
+    onChange: function(contents, $editable) {
+      $("#ckeditor").val(contents);
+    }
+  }
+});
