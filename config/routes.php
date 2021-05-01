@@ -110,3 +110,11 @@ $router->add("/admin/forms", [
   'controller' => 'admin',
   'action'     => "forms"
 ]);
+
+
+$router->add("/formulario", [
+  "namespace"  => "Form\Controllers",
+  "module"     => "Form",
+  'controller' => 'form',
+  'action'     => 'index'
+]);
