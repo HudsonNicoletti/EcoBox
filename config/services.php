@@ -26,6 +26,8 @@ use Phpfastcache\Helper\Psr16Adapter;
 **/
 $di = new FactoryDefault();
 $cf = (Object)json_decode(file_get_contents( __DIR__ . "/../config/config.json"));
+$_f = json_decode(file_get_contents( __DIR__ . "/../config/form_options.json"));
+$_s = json_decode(file_get_contents( __DIR__ . "/../config/states.json"));
 
 /**
   * Here we initiate the database configuration
@@ -42,7 +44,11 @@ $di['db'] = function() use ($cf) {
    return $connection;
 };
 
+#    The URL component is used to generate all kinds of URLs in the application
+$di['_form'] = function () use ($_f,$_s) {
 
+    return (object)["options"=>$_f,"states"=>$_s];
+};
 
 #    The URL component is used to generate all kinds of URLs in the application
 $di['url'] = function () {

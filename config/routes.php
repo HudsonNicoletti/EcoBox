@@ -118,3 +118,10 @@ $router->add("/formulario", [
   'controller' => 'form',
   'action'     => 'index'
 ]);
+
+$router->add("/formulario/dados", [
+  "namespace"  => "Form\Controllers",
+  "module"     => "Form",
+  'controller' => 'form',
+  'action'     => "dados"
+])->via(["POST"]);
