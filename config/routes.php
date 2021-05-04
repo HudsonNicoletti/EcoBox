@@ -123,5 +123,26 @@ $router->add("/formulario/dados", [
   "namespace"  => "Form\Controllers",
   "module"     => "Form",
   'controller' => 'form',
-  'action'     => "dados"
+  'action'     => "beforeDados"
+])->via(["POST"]);
+
+$router->add("/formulario/representante", [
+  "namespace"  => "Form\Controllers",
+  "module"     => "Form",
+  'controller' => 'form',
+  'action'     => "beforerepresentante"
+])->via(["POST"]);
+
+$router->add("/formulario/endereco", [
+  "namespace"  => "Form\Controllers",
+  "module"     => "Form",
+  'controller' => 'form',
+  'action'     => "beforeendereco"
+])->via(["POST"]);
+
+$router->add("/formulario/finalizar", [
+  "namespace"  => "Form\Controllers",
+  "module"     => "Form",
+  'controller' => 'form',
+  'action'     => "beforefinal"
 ])->via(["POST"]);

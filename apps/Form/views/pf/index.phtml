@@ -1,5 +1,5 @@
 <section class="form-selection">
-  <form class="pf" action="/formulario/profissao" method="post">
+  <form class="pf" action="/formulario/representante" method="post">
 
       <h2>DADOS PESSOAIS</h2>
 
@@ -47,7 +47,7 @@
 
         <div class="item">
           <span>Sexo</span>
-          <select name="sexo" id="">
+          <select name="sex" id="">
             <?php foreach($selection->genero as $sexo): ?>
             <option value="<?php echo $sexo; ?>"><?php echo $sexo; ?> </option>
             <?php endforeach; ?>
@@ -56,7 +56,7 @@
 
         <div class="item">
           <span>nacionalidade</span>
-          <select name="nacionalidade" id="">
+          <select name="nationality" id="">
             <?php foreach($selection->nacionalidade as $item): ?>
             <option value="<?php echo $item; ?>"><?php echo $item; ?> </option>
             <?php endforeach; ?>
@@ -65,7 +65,7 @@
 
         <div class="item">
           <span>estado civil</span>
-          <select name="estado_civil" id="">
+          <select name="status" id="">
             <?php foreach($selection->estado_civil as $item): ?>
             <option value="<?php echo $item; ?>"><?php echo $item; ?> </option>
             <?php endforeach; ?>
