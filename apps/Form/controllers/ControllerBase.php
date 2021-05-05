@@ -15,6 +15,7 @@ class ControllerBase extends Controller
     $this->assets
     ->addCss('/assets/stylesheets/form.css')
     ->addJs('/assets/scripts/jquery.min.js')
+    ->addJs('/assets/scripts/jquery.formatter.min.js')
     ->addJs('/assets/scripts/form.js');
 
   }

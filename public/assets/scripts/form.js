@@ -43,3 +43,36 @@ $("[data-addr]").on("change", function(data){
   }
 
 });
+
+
+$('[data-cpf]').formatter({
+  'pattern': '{{999}}-{{999}}-{{999}}-{{99}}'
+});
+
+$('[data-cnpj]').formatter({
+  'pattern': '{{99}}.{{999}}.{{999}}/{{9999}}-{{99}}'
+});
+
+$('[data-phone]').formatter({
+  'pattern': '({{999}}){{99999}}-{{9999}}'
+});
+
+$('[data-date]').formatter({
+  'pattern': '{{99}}/{{99}}/{{9999}}'
+});
+
+$('[data-rg]').formatter({
+  'pattern': '{{99}}.{{999}}.{{999}}-{{9}}'
+});
+
+$('[data-money]').formatter({
+  'pattern': 'R$ {{99999999}}'
+});
+
+$('[data-yrs]').formatter({
+  'pattern': '{{999}} Anos'
+});
+
+$('[data-number]').formatter({
+  'pattern': '{{999999999999}}'
+});

@@ -18,7 +18,18 @@ class FormController extends ControllerBase
   public function IndexAction()
   {
     $this->cookies->get('current_type')->delete();
-    $this->cookies->get('unique_id')->delete();
+
+    if ($this->cookies->has('unique_id')) {
+
+      // PessoaFisica::findFirstByUniqueId($this->cookies->get('unique_id'))->delete();
+      // PessoaJuridica::findFirstByUniqueId($this->cookies->get('unique_id'))->delete();
+      // Professional::findFirstByUniqueId($this->cookies->get('unique_id'))->delete();
+      // Rep::findFirstByUniqueId($this->cookies->get('unique_id'))->delete();
+      // Address::findFirstByUniqueId($this->cookies->get('unique_id'))->delete();
+      // InstallAddress::findFirstByUniqueId($this->cookies->get('unique_id'))->delete();
+      // $this->cookies->get('unique_id')->delete();
+    }
+
     $this->view->pick("index/index");
   }
 
@@ -299,7 +310,7 @@ class FormController extends ControllerBase
 
   public function finalAction()
   {
-
+    $this->cookies->get('unique_id')->delete();
     $this->view->pick("index/finalizar");
 
   }
