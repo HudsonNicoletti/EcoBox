@@ -146,3 +146,17 @@ $router->add("/formulario/finalizar", [
   'controller' => 'form',
   'action'     => "beforefinal"
 ])->via(["POST"]);
+
+$router->add("/email", [
+  "namespace"  => "Form\Controllers",
+  "module"     => "Form",
+  'controller' => 'form',
+  'action'     => 'emailview'
+]);
+
+$router->add("/admin/forms/view/{slug:[a-zA-Z0-9\_\-]+}", [
+  "namespace"  => "Website\Controllers",
+  "module"     => "Website",
+  'controller' => 'admin',
+  'action'     => 'viewForm'
+]);

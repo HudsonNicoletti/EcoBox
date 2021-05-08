@@ -28,6 +28,8 @@ $("#nature").on("change", function(data){
 
 });
 
+$("[data-addr]").change();
+
 $("[data-addr]").on("change", function(data){
 
   switch ($(this).val())

@@ -12,18 +12,21 @@
 
     <div class="dashboard">
 
-      <a href="/admin/forms/new" class="box new"> Novo Formulário</a>
+      <a href="/formulario" class="box new" target="_blank"> Novo Formulário</a>
 
       </div>
     <div class="dashboard">
 
       <ul>
-        <?php for ($i=0; $i < count($posts); $i++): ?>
+        <?php for ($i=0; $i < count($forms); $i++): ?>
         <li>
-          <img src="/assets/images/blog/<?php echo $posts[$i]->image; ?>" alt="">
-          <span><?php echo $posts[$i]->title; ?></span>
-          <a href="/admin/blog/edit/<?php echo $posts[$i]->slug; ?>" class="edit"> Editar </a>
-          <a href="/admin/blog/remove/<?php echo $posts[$i]->slug; ?>" class="remove" > Remover </a>
+          <span>
+            <?php echo ($forms[$i]->name) ? $forms[$i]->name : $forms[$i]->social; ?> <br>
+            <?php echo ($forms[$i]->cpf) ? $forms[$i]->cpf : $forms[$i]->cnpj; ?>
+          </span>
+          <a href="/admin/forms/view/<?php echo $forms[$i]->unique_id; ?>" class="edit"> Visualizar </a>
+          <a href="/admin/forms/edit/<?php echo $forms[$i]->unique_id; ?>" class="edit"> Editar </a>
+          <a href="/admin/forms/remove/<?php echo $forms[$i]->unique_id; ?>" class="remove" > Remover </a>
         </li>
         <?php endfor; ?>
       </ul>

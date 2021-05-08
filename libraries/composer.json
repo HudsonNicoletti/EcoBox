@@ -7,7 +7,8 @@
         "phpmailer/phpmailer": "^6.2",
         "phpfastcache/phpfastcache": "^8.0",
         "raiym/instagram-php-scraper": "^0.11.1",
-        "guzzlehttp/guzzle": "^7.3"
+        "guzzlehttp/guzzle": "^7.3",
+        "mustache/mustache": "^2.13"
     }
 
 }

@@ -9,8 +9,15 @@ use Api\Models\PessoaFisica as PessoaFisica,
     Api\Models\Address as Address,
     Api\Models\InstallAddress as InstallAddress;
 
+
+use Mustache_Engine as Mustache;
+
+use Phalcon\Mvc\View;
+
 use Phalcon\Forms\Form,
     Phalcon\Forms\Element\Hidden;
+
+use \DateTime as DateTime;
 
 class FormController extends ControllerBase
 {
@@ -90,7 +97,7 @@ class FormController extends ControllerBase
         $current = PessoaFisica::findFirstByUniqueId($this->cookies->get('unique_id'));
         $current->name      = $this->request->getPost('name',"string");
         $current->mother    = $this->request->getPost('mother',"string");
-        $current->birthdate = (new \DateTime($this->request->getPost('birth',"string")))->format("Y-m-d H:i:s");
+        $current->birthdate = (DateTime::createFromFormat('d/m/Y',$this->request->getPost('birth',"string")))->format("Y-m-d H:i:s");
         $current->email     = $this->request->getPost('email',"string");
         $current->phone     = $this->request->getPost('phone',"string");
         $current->cpf       = $this->request->getPost('cpf',"string");
@@ -172,7 +179,7 @@ class FormController extends ControllerBase
         $current->unique_id = $this->cookies->get('unique_id');
         $current->name      = $this->request->getPost('name',"string");
         $current->mother    = $this->request->getPost('mother',"string");
-        $current->birthdate = (new \DateTime($this->request->getPost('birth',"string")))->format("Y-m-d H:i:s");
+        $current->birthdate = (DateTime::createFromFormat('d/m/Y',$this->request->getPost('birth',"string")))->format("Y-m-d H:i:s");
         $current->email     = $this->request->getPost('email',"string");
         $current->phone     = $this->request->getPost('phone',"string");
         $current->cpf       = $this->request->getPost('cpf',"string");
@@ -194,28 +201,28 @@ class FormController extends ControllerBase
           break;
           case 'assalariado':
             $pro->nature    = $this->request->getPost('nature',"string");
-            $pro->ocupation = $this->request->getPost('ocupation',"string");
+            $pro->occupation = $this->request->getPost('occupation',"string");
             $pro->income    = $this->request->getPost('salary',"string");
             $pro->time      = $this->request->getPost('job',"string");
             $pro->benefits  = $this->request->getPost('benefits',"string");
           break;
           case 'liberal':
             $pro->nature    = $this->request->getPost('nature',"string");
-            $pro->ocupation = $this->request->getPost('ocupation',"string");
+            $pro->occupation = $this->request->getPost('occupation',"string");
             $pro->income    = $this->request->getPost('salary',"string");
             $pro->time      = $this->request->getPost('job',"string");
             $pro->benefits  = $this->request->getPost('benefits',"string");
           break;
           case 'autonomo':
             $pro->nature    = $this->request->getPost('nature',"string");
-            $pro->ocupation = $this->request->getPost('ocupation',"string");
+            $pro->occupation = $this->request->getPost('occupation',"string");
             $pro->income    = $this->request->getPost('salary',"string");
             $pro->time      = $this->request->getPost('job',"string");
             $pro->benefits  = $this->request->getPost('benefits',"string");
           break;
           case 'funcionario-publico':
             $pro->nature    = $this->request->getPost('nature',"string");
-            $pro->ocupation = $this->request->getPost('ocupation',"string");
+            $pro->occupation = $this->request->getPost('occupation',"string");
             $pro->income    = $this->request->getPost('salary',"string");
             $pro->time      = $this->request->getPost('job',"string");
             $pro->benefits  = $this->request->getPost('benefits',"string");
@@ -313,6 +320,57 @@ class FormController extends ControllerBase
     $this->cookies->get('unique_id')->delete();
     $this->view->pick("index/finalizar");
 
+  }
+
+
+
+  public function emailviewAction()
+  {
+    echo (new Mustache)->render(file_get_contents(__DIR__."/../views/email.phtml"), [
+      'logo'    => 'data: '.mime_content_type("assets/images/logo/Branca.png").';base64,'.base64_encode(file_get_contents("assets/images/logo/Branca.png")),
+      'pf'      => true,
+      'normal'  => true,
+      'name'    => "hudson",
+      'mother'  => "mae",
+      'birth'   => "01/01/1996",
+      'email'   => "01/01/199601/01/1996",
+      'phone'   => "01/01/199601/01/1996",
+      'cpf'   => "01/01/199601/01/1996",
+      'rg'   => "01/01/199601/01/1996",
+      'value'   => "01/01/199601/01/1996",
+      'sex'   => "01/01/199601/01/1996",
+      'nationality'   => "01/01/199601/01/1996",
+      'status'   => "01/01/199601/01/1996",
+      'rep_name'    => "hudson",
+      'rep_mother'  => "mae",
+      'rep_birth'   => "01/01/1996",
+      'rep_email'   => "01/01/199601/01/1996",
+      'rep_phone'   => "01/01/199601/01/1996",
+      'rep_cpf'   => "01/01/199601/01/1996",
+      'rep_rg'   => "01/01/199601/01/1996",
+      'rep_value'   => "01/01/199601/01/1996",
+      'rep_sex'   => "01/01/199601/01/1996",
+      'rep_nationality'   => "01/01/199601/01/1996",
+      'rep_status'   => "01/01/199601/01/1996",
+      'nature'   => "01/01/199601/01/1996",
+      'occupation'   => "01/01/199601/01/1996",
+      'income'   => "01/01/199601/01/1996",
+      'time'   => "01/01/199601/01/1996",
+      'address'   => "01/01/199601/01/1996",
+      'number'   => "01/01/199601/01/1996",
+      'cep'   => "01/01/199601/01/1996",
+      'neighbourhood'   => "01/01/199601/01/1996",
+      'state'   => "01/01/199601/01/1996",
+      'city'   => "01/01/199601/01/1996",
+      'install_address'   => "01/01/199601/01/1996",
+      'install_number'   => "01/01/199601/01/1996",
+      'install_cep'   => "01/01/199601/01/1996",
+      'install_neighbourhood'   => "01/01/199601/01/1996",
+      'install_state'   => "01/01/199601/01/1996",
+      'install_city'   => "01/01/199601/01/1996"
+    ]);
+
+    $this->view->setRenderLevel(View::LEVEL_ACTION_VIEW);
   }
 
 }

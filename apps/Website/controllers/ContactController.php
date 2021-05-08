@@ -2,6 +2,7 @@
 
 namespace Website\Controllers;
 
+use Mustache_Engine as Mustache;
 
 class ContactController extends ControllerBase
 {
@@ -47,14 +48,13 @@ class ContactController extends ControllerBase
 
       $this->mail->functions->Body = $msg;
 
-      // $this->mail->functions->Body = (new Mustache)->render(file_get_contents(__DIR__."/../../../templates/mail.tpl"), [
-      //   'PASSWORD_RESET' => true,
-      //   'SENDER'  => $this->configuration->app->title,
-      //   'LOGO'    => 'data: '.mime_content_type("assets/manager/images/{$this->configuration->app->logo}").';base64,'.base64_encode(file_get_contents("assets/manager/images/{$this->configuration->app->logo}")),
-      //   'CODE'    => $code,
-      //   'LINK'    => $this->request->getHttpHost().$this->rhyno_url."/login/confirmation/{$hash}",
-      //   'DATE'    => (new \DateTime())->format($this->configuration->app->date_format)
-      // ]);
+      $this->mail->functions->Body = (new Mustache)->render(file_get_contents(__DIR__."/../views/contact_email.phtml"), [
+        'logo'    => 'data: '.mime_content_type("assets/images/logo/Branca.png").';base64,'.base64_encode(file_get_contents("assets/images/logo/Branca.png")),
+        'name'    => $name,
+        'last'    => $last,
+        'email'   => $email,
+        'message' => $msg
+      ]);
 
       if(!$this->mail->functions->send())
       {

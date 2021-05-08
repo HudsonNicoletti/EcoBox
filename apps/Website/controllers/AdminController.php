@@ -2,7 +2,13 @@
 
 namespace Website\Controllers;
 
-use Api\Models\Blog    as Blog;
+use Api\Models\Blog    as Blog,
+    Api\Models\InstallAddress as InstallAddress,
+    Api\Models\Address as Address,
+    Api\Models\Rep as Rep,
+    Api\Models\Professional as Professional,
+    Api\Models\PessoaFisica as PessoaFisica,
+    Api\Models\PessoaJuridica as PessoaJuridica;
 
 use Phalcon\Forms\Form,
     Phalcon\Forms\Element\Text,
@@ -10,6 +16,9 @@ use Phalcon\Forms\Form,
     Phalcon\Forms\Element\Textarea,
     Phalcon\Forms\Element\File,
     Phalcon\Forms\Element\Hidden;
+
+use Mustache_Engine as Mustache;
+use Phalcon\Mvc\View;
 
 class AdminController extends ControllerBase
 {
@@ -202,5 +211,126 @@ class AdminController extends ControllerBase
     ->addCss('/assets/stylesheets/admin.css')
     ->addJs('/assets/scripts/admin.js');
     $this->view->pick("admin/forms");
+
+    $forms = InstallAddress::query()
+    ->columns([
+      'Api\Models\InstallAddress.unique_id',
+      'Api\Models\PessoaFisica.name',
+      'Api\Models\PessoaFisica.cpf',
+      'Api\Models\PessoaJuridica.social',
+      'Api\Models\PessoaJuridica.cnpj'
+    ])
+    ->leftJoin('Api\Models\PessoaFisica', 'Api\Models\InstallAddress.unique_id = Api\Models\PessoaFisica.unique_id')
+    ->leftJoin('Api\Models\PessoaJuridica', 'Api\Models\InstallAddress.unique_id = Api\Models\PessoaJuridica.unique_id')
+
+    ->execute();
+
+    $this->view->forms = $forms;
+
+  }
+
+  public function viewFormAction()
+  {
+    $unique = $this->dispatcher->getParam("slug");
+
+    $data = PessoaFisica::findFirstByUniqueId($unique);
+    $pj = PessoaJuridica::findFirstByUniqueId($unique);
+    $rep = Rep::findFirstByUniqueId($unique);
+    $pro = Professional::findFirstByUniqueId($unique);
+    $addr = Address::findFirstByUniqueId($unique);
+    $install = InstallAddress::findFirstByUniqueId($unique);
+
+    $parse = [
+      'logo'    => 'data: '.mime_content_type("assets/images/logo/Branca.png").';base64,'.base64_encode(file_get_contents("assets/images/logo/Branca.png")),
+      'rep_name'    => $rep->name,
+      'rep_mother'  => $rep->mother,
+      'rep_birth'   => $rep->birthdate,
+      'rep_email'   => $rep->email,
+      'rep_phone'   => $rep->phone,
+      'rep_cpf'     => $rep->cpf,
+      'rep_rg'      => $rep->rg,
+      'rep_value'   => $rep->value,
+      'rep_sex'     => $rep->sex,
+      'rep_nationality'   => $rep->nationality,
+      'rep_status'    => $rep->status,
+      'nature'        => $pro->nature,
+      'occupation'    => $pro->occupation,
+      'income'        => $pro->income,
+      'time'          => $pro->time,
+      'address'       => $addr->address,
+      'number'        => $addr->number,
+      'cep'           => $addr->cep,
+      'neighbourhood' => $addr->neighbourhood,
+      'state'         => $addr->state,
+      'city'          => $addr->city,
+      'install_address'  => $install->address,
+      'install_number'   => $install->number,
+      'install_cep'   => $install->cep,
+      'install_neighbourhood'   => $install->neighbourhood,
+      'install_state'   => $install->state,
+      'install_city'    => $install->city
+    ];
+
+    switch ($pro->nature)
+    {
+      case 'aposentado-pensionista':
+          $parse["aposentado"] = true;
+          $parse["benefits"]   = $pro->benefits;
+      break;
+      case 'empresario':
+          $parse["empresario"] = true;
+          $parse["cnpj"]   = $pro->cnpj;
+          $parse["social"]   = $pro->social;
+          $parse["fantasy"]   = $pro->fantasy;
+          $parse["capitol"]   = $pro->capitol;
+          $parse["phone"]     = $pro->phone;
+          $parse["em_cep"]    = $pro->cep;
+          $parse["em_address"]   = $pro->address;
+          $parse["em_number"]   = $pro->number;
+          $parse["em_neighbourhood"]   = $pro->neighbourhood;
+          $parse["em_state"]   = $pro->state;
+      break;
+      default:
+        $parse["normal"] = true;
+      break;
+    }
+
+    if (@$data->unique_id)
+    {
+        $parse['pf']      = "true";
+        $parse['name']    = $data->name;
+        $parse['mother']  = $data->mother;
+        $parse['birth']   = $data->birthdate;
+        $parse['email']   = $data->email;
+        $parse['phone']   = $data->phone;
+        $parse['cpf']     = $data->cpf;
+        $parse['rg']      = $data->rg;
+        $parse['value']   = $data->value;
+        $parse['sex']     = $data->sex;
+        $parse['nationality'] = $data->nationality;
+        $parse['status']      = $data->status;
+    }
+    else
+    {
+        $parse['pj']      = true;
+        $parse["pj_cnpj"]   = $pj->cnpj;
+        $parse["pj_social"]   = $pj->social;
+        $parse["pj_fantasy"]   = $pj->fantasy;
+        $parse["pj_capitol"]   = $pj->capitol;
+        $parse["pj_phone"]     = $pj->phone;
+        $parse["pj_cep"]    = $pj->cep;
+        $parse["pj_address"]   = $pj->address;
+        $parse["pj_number"]   = $pj->number;
+        $parse["pj_neighbourhood"]   = $pj->neighbourhood;
+        $parse["pj_state"]   = $pj->state;
+        $parse["pj_city"]   = $pj->city;
+        $parse["pj_income"]   = $pj->income;
+        $parse["pj_time"]   = $pj->time;
+        $parse["pj_area"]   = $pj->area;
+    }
+
+    echo (new Mustache)->render(file_get_contents(__DIR__."/../views/admin/formview.phtml"), $parse);
+
+    $this->view->setRenderLevel(View::LEVEL_ACTION_VIEW);
   }
 }
