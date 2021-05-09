@@ -56,6 +56,9 @@
   section.installation .container .pane {
     width: 100% !important;
   }
+  section.installation .container .pane.descriptions {
+    height: auto !important;
+  }
   section.installation .container .pane.descriptions .description p {
     font-size: 16px !important;
   }
