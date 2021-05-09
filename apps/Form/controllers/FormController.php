@@ -28,13 +28,19 @@ class FormController extends ControllerBase
 
     if ($this->cookies->has('unique_id')) {
 
-      // PessoaFisica::findFirstByUniqueId($this->cookies->get('unique_id'))->delete();
-      // PessoaJuridica::findFirstByUniqueId($this->cookies->get('unique_id'))->delete();
-      // Professional::findFirstByUniqueId($this->cookies->get('unique_id'))->delete();
-      // Rep::findFirstByUniqueId($this->cookies->get('unique_id'))->delete();
-      // Address::findFirstByUniqueId($this->cookies->get('unique_id'))->delete();
-      // InstallAddress::findFirstByUniqueId($this->cookies->get('unique_id'))->delete();
-      // $this->cookies->get('unique_id')->delete();
+      $a = PessoaFisica::findFirstByUniqueId($this->cookies->get('unique_id'));
+      ($a != null) ?? $a->delete();
+      $a = PessoaJuridica::findFirstByUniqueId($this->cookies->get('unique_id'));
+      ($a != null) ?? $a->delete();
+      $a = Professional::findFirstByUniqueId($this->cookies->get('unique_id'));
+      ($a != null) ?? $a->delete();
+      $a = Rep::findFirstByUniqueId($this->cookies->get('unique_id'));
+      ($a != null) ?? $a->delete();
+      $a = Address::findFirstByUniqueId($this->cookies->get('unique_id'));
+      ($a != null) ?? $a->delete();
+      $a = InstallAddress::findFirstByUniqueId($this->cookies->get('unique_id'));
+      ($a != null) ?? $a->delete();
+      $this->cookies->get('unique_id')->delete();
     }
 
     $this->view->pick("index/index");
@@ -322,55 +328,70 @@ class FormController extends ControllerBase
 
   }
 
-
-
-  public function emailviewAction()
+  public function deleteFormAction()
   {
-    echo (new Mustache)->render(file_get_contents(__DIR__."/../views/email.phtml"), [
-      'logo'    => 'data: '.mime_content_type("assets/images/logo/Branca.png").';base64,'.base64_encode(file_get_contents("assets/images/logo/Branca.png")),
-      'pf'      => true,
-      'normal'  => true,
-      'name'    => "hudson",
-      'mother'  => "mae",
-      'birth'   => "01/01/1996",
-      'email'   => "01/01/199601/01/1996",
-      'phone'   => "01/01/199601/01/1996",
-      'cpf'   => "01/01/199601/01/1996",
-      'rg'   => "01/01/199601/01/1996",
-      'value'   => "01/01/199601/01/1996",
-      'sex'   => "01/01/199601/01/1996",
-      'nationality'   => "01/01/199601/01/1996",
-      'status'   => "01/01/199601/01/1996",
-      'rep_name'    => "hudson",
-      'rep_mother'  => "mae",
-      'rep_birth'   => "01/01/1996",
-      'rep_email'   => "01/01/199601/01/1996",
-      'rep_phone'   => "01/01/199601/01/1996",
-      'rep_cpf'   => "01/01/199601/01/1996",
-      'rep_rg'   => "01/01/199601/01/1996",
-      'rep_value'   => "01/01/199601/01/1996",
-      'rep_sex'   => "01/01/199601/01/1996",
-      'rep_nationality'   => "01/01/199601/01/1996",
-      'rep_status'   => "01/01/199601/01/1996",
-      'nature'   => "01/01/199601/01/1996",
-      'occupation'   => "01/01/199601/01/1996",
-      'income'   => "01/01/199601/01/1996",
-      'time'   => "01/01/199601/01/1996",
-      'address'   => "01/01/199601/01/1996",
-      'number'   => "01/01/199601/01/1996",
-      'cep'   => "01/01/199601/01/1996",
-      'neighbourhood'   => "01/01/199601/01/1996",
-      'state'   => "01/01/199601/01/1996",
-      'city'   => "01/01/199601/01/1996",
-      'install_address'   => "01/01/199601/01/1996",
-      'install_number'   => "01/01/199601/01/1996",
-      'install_cep'   => "01/01/199601/01/1996",
-      'install_neighbourhood'   => "01/01/199601/01/1996",
-      'install_state'   => "01/01/199601/01/1996",
-      'install_city'   => "01/01/199601/01/1996"
-    ]);
+    $this->response->setContentType("application/json");  # set response type of json for ajax                  # use custom functions
 
-    $this->view->setRenderLevel(View::LEVEL_ACTION_VIEW);
+    $slug   = $this->request->getPost("slug");
+
+    try
+    {
+      if(!$this->request->isPost()):                            # Accept only POST request
+        throw new \Exception("Invalid Request") ;                # throws exception if not POST request
+
+      elseif(!$slug != ""):
+        throw new \Exception("Tente Novamente") ;
+
+      elseif(!$this->security->checkToken()):                   # checks if CSRF token is invalid
+        throw new \Exception("Invalid Token") ;                  # throws exception if CSRF token is invalid
+
+      else:
+
+        $p = PessoaFisica::findFirstByUniqueId($slug);
+        $r = Rep::findFirstByUniqueId($slug);
+        $p = Professional::findFirstByUniqueId($slug);
+        $a = Address::findFirstByUniqueId($slug);
+        $i = InstallAddress::findFirstByUniqueId($slug);
+
+        if( $p )
+        {
+          $p->delete();
+        }
+        else
+        {
+          $p = PessoaJuridica::findFirstByUniqueId($slug);
+          $p->delete();
+        }
+
+        $r->delete();
+        $p->delete();
+        $a->delete();
+        $i->delete();
+
+
+
+
+        $this->flags = [                                # returns flags for ajax
+          'response' =>  "Removido com sucesso!" ,
+          'redirect' => "/admin/forms"        # set wellcome message to user
+        ];
+      endif;
+
+    }
+    catch(\Exception $e)
+    {
+      $this->flags = [            # returns flags for ajax
+        'response' => $e->getMessage(),
+        'redirect' => "/admin/forms"
+      ];
+    }
+
+    return $this->response->setJsonContent($this->flags);   # set json content to flags
+
+    $this->response->send();                                # send content to view
+    $this->view->setRenderLevel(View::LEVEL_ACTION_VIEW);   # set view with no templating , only plain action view for JSON
+
   }
+
 
 }

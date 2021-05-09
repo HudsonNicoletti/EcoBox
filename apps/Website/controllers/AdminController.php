@@ -229,6 +229,33 @@ class AdminController extends ControllerBase
 
   }
 
+  public function removeformAction()
+  {
+    $this->assets
+    ->addCss('/assets/stylesheets/admin.css')
+    ->addJs('/assets/scripts/admin.js');
+
+    $form = new Form();
+
+    $element['security'] = new Hidden( "security" ,[
+      'name'  => $this->security->getTokenKey(),
+      'value' => $this->security->getToken()
+    ]);
+
+    $element['slug'] = new Hidden( "slug" ,[
+      'name'  => "slug",
+      'value' => $this->dispatcher->getParam("slug")
+    ]);
+
+    foreach ($element as $e)
+    {
+      $form->add($e);
+    }
+
+    $this->view->form = $form;
+    $this->view->pick("admin/removeform");
+  }
+
   public function viewFormAction()
   {
     $unique = $this->dispatcher->getParam("slug");

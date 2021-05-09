@@ -160,3 +160,18 @@ $router->add("/admin/forms/view/{slug:[a-zA-Z0-9\_\-]+}", [
   'controller' => 'admin',
   'action'     => 'viewForm'
 ]);
+
+$router->add("/admin/forms/remove/{slug:[a-zA-Z0-9\_\-]+}", [
+  "namespace"  => "Website\Controllers",
+  "module"     => "Website",
+  'controller' => 'admin',
+  'action'     => 'removeform'
+]);
+
+
+$router->add("/admin/forms/delete", [
+  "namespace"  => "Form\Controllers",
+  "module"     => "Form",
+  'controller' => 'form',
+  'action'     => "deleteForm"
+])->via(["POST"]);

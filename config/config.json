@@ -8,13 +8,13 @@
     },
 
     "mail": {
-        "host"         : "",
-        "username"     : "",
-        "password"     : "",
-        "port"         : 587,
+        "host"         : "ecobox.eng.br",
+        "username"     : "smtp@ecobox.eng.br",
+        "password"     : "@Londrina2020",
+        "port"         : 993,
         "security"     : "tls",
         "charset"      : "UTF-8",
-        "email"        : "jluiz@ecobox.eng.br",
+        "email"        : "hudson19962009@gmail.com",
         "name"         : "Ecobox"
     },
 

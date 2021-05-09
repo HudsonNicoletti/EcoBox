@@ -24,8 +24,7 @@
             <?php echo ($forms[$i]->name) ? $forms[$i]->name : $forms[$i]->social; ?> <br>
             <?php echo ($forms[$i]->cpf) ? $forms[$i]->cpf : $forms[$i]->cnpj; ?>
           </span>
-          <a href="/admin/forms/view/<?php echo $forms[$i]->unique_id; ?>" class="edit"> Visualizar </a>
-          <a href="/admin/forms/edit/<?php echo $forms[$i]->unique_id; ?>" class="edit"> Editar </a>
+          <a href="/admin/forms/view/<?php echo $forms[$i]->unique_id; ?>" class="edit" title="_blank"> Visualizar </a>
           <a href="/admin/forms/remove/<?php echo $forms[$i]->unique_id; ?>" class="remove" > Remover </a>
         </li>
         <?php endfor; ?>

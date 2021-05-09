@@ -1,6 +1,6 @@
 section.login {
   width: 100vw;
-  height: 100vh;
+  min-height: 100vh;
   background-color: #f3a54f;
   display: flex;
   align-items: center;
