@@ -21,17 +21,24 @@
   }
   section.index > .hero {
     margin-top: 0 !important;
+    width: 85vw !important;
   }
   section.index > .hero h1 {
-    font-size: 60px !important;
-    line-height: 60px !important;
+    font-size: 40px !important;
+    line-height: 46px !important;
     word-wrap: break-word;
   }
 
   section.index > .hero p {
     width: 80% !important;
+    font-size: 18px !important;
   }
-
+  section.index > .hero h1 br {
+    display: none !important;
+  }
+  section.index > .hero h4 {
+    padding: 0 !important;
+  }
   section.tabs {
     padding: 50px 0 !important;
   }
@@ -122,6 +129,7 @@
 
   section.blog-posts .post .data{
     width: 100% !important;
+    height: auto !important;
   }
   section.blog-posts .post img{
     width: 100% !important;
