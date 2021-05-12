@@ -323,7 +323,24 @@ class FormController extends ControllerBase
 
   public function finalAction()
   {
-    $this->cookies->get('unique_id')->delete();
+    $unique = $this->cookies->get('unique_id');
+
+    $ct = file_get_contents($this->request->getServer('SERVER_NAME')."/admin/forms/view/{$unique}");
+
+    $this->mail->functions->From       = $this->configuration->mail->email;
+    $this->mail->functions->FromName   = "EcoBox Site";
+
+    $this->mail->functions->addAddress($this->configuration->mail->email,  $this->configuration->mail->name);
+    $this->mail->functions->Subject = "Formulario Cadastrado No Site";
+
+    $this->mail->functions->Body = $msg;
+
+    $this->mail->functions->Body = $ct;
+
+    $this->mail->functions->send()
+    $this->mail->functions->ClearAddresses();
+
+    $unique->delete();
     $this->view->pick("index/finalizar");
 
   }

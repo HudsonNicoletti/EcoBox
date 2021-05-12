@@ -46,8 +46,6 @@ class ContactController extends ControllerBase
       $this->mail->functions->addAddress($this->configuration->mail->email,  $this->configuration->mail->name);
       $this->mail->functions->Subject = "{$name} {$last}, Entrou em contato pelo site!";
 
-      $this->mail->functions->Body = $msg;
-
       $this->mail->functions->Body = (new Mustache)->render(file_get_contents(__DIR__."/../views/contact_email.phtml"), [
         'logo'    => 'data: '.mime_content_type("assets/images/logo/Branca.png").';base64,'.base64_encode(file_get_contents("assets/images/logo/Branca.png")),
         'name'    => $name,
