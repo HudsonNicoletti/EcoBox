@@ -65,7 +65,7 @@ class IndexController extends ControllerBase
     for ($i=0; $i < count($medias) ; $i++) {
 
       $content = file_get_contents($medias[$i]->getImageHighResolutionUrl());
-      $base64 = 'data:image/jpg;base64,' . base64_encode($content);
+      $base64 = strval('data:image/jpg;base64,' . base64_encode($content));
       // base64 encoding since image will not appear in html with link directly
       array_push($this->photos, [ $base64, $medias[$i]->getLink()]);
     }
