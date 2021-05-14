@@ -80,17 +80,10 @@
   $('#bg3').paroller();
   $('#bg4').paroller();
 
-    var _feed = $("#instagram-feed");
-    $.when(
-    $.ajax({
-        url:  "/instagram",
-        type: "get",
-        dataType: "json",
-        cache: false,
-        success: function( response )
-        {
-        }
-    })).done(function(data){
+var _feed = $("#instagram-feed");
+var fet = fetch('/instagram')
+    .then(response => response.json())
+    .then(data => {
       $("#instagram-loading").hide();
       for (var i = 0; i < data.response.length; i++) {
         _feed.append('<a target="_blank" class="animate__animated animate__bounceIn" href="'+data.response[i][1]+'" ><img src="'+data.response[i][0]+'" /></a>');
