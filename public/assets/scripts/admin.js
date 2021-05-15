@@ -61,7 +61,7 @@ $("#ckeditor").summernote({
   height: 150,
   toolbar: [
           ['font', ['bold', 'underline', 'clear']],
-          ['insert', ['link']]
+          ['insert', ['link','picture']]
         ],
   callbacks: {
     onChange: function(contents, $editable) {
