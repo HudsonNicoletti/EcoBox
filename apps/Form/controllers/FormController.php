@@ -168,6 +168,7 @@ class FormController extends ControllerBase
 
     switch ($this->cookies->get('current_type')) {
       case 'pf':
+        $this->view->info = PessoaFisica::findFirstByUniqueId($this->cookies->get('unique_id'));
         $this->view->pick("pf/representante");
       break;
 
@@ -335,7 +336,7 @@ class FormController extends ControllerBase
 
     $this->mail->functions->Body = $ct;
 
-    $this->mail->functions->send()
+    $this->mail->functions->send();
     $this->mail->functions->ClearAddresses();
 
     $unique->delete();

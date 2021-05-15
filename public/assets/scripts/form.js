@@ -1,3 +1,6 @@
+$( document ).ready(function() {
+  $("#nature").change();
+});
 $("#nature").on("change", function(data){
 
   $("[data-ocupacao]").hide();
