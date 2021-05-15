@@ -8,6 +8,8 @@ use Phalcon\Forms\Form,
     Phalcon\Forms\Element\Textarea,
     Phalcon\Forms\Element\Hidden;
 
+use Phalcon\Mvc\View;
+
 class IndexController extends ControllerBase
 {
   public $photos = [];

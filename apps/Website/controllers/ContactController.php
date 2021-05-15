@@ -24,7 +24,7 @@ class ContactController extends ControllerBase
 
       try
       {
-        if(!$this->request->isPost() || !$this->request->isAjax()):
+        if(!$this->request->isPost()):
           throw new \Exception("Request Method Is Invalid");
 
         elseif(!$email || !$this->isEmail($email)):
@@ -57,6 +57,9 @@ class ContactController extends ControllerBase
       if(!$this->mail->functions->send())
       {
         $response = "Não foi possível enviar, tente novamente";
+      }
+      else{
+        $response = "Enviado com Sucesso!";
       }
       $this->mail->functions->ClearAddresses();
 

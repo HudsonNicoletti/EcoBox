@@ -1,20 +1,20 @@
 {
     "database": {
         "adapter"      : "mysql",
-        "host"         : "127.0.0.1",
-        "username"     : "root",
-        "password"     : "root",
+        "host"         : "mysql.ecobox.eng.br",
+        "username"     : "ecobox",
+        "password"     : "arD023gFVG",
         "dbname"       : "ecobox"
     },
 
     "mail": {
-        "host"         : "in-v3.mailjet.com",
-        "username"     : "0c76f6ed20f181c998680ea2243bcf42",
-        "password"     : "07cb382d9da7eaa3c384ff25d72f2e8e",
-        "port"         : 465,
+        "host"         : "smtpi.kinghost.net",
+        "username"     : "smtp@ecobox.eng.br",
+        "password"     : "5RZ$PTLWtMtS",
+        "port"         : 587,
         "security"     : "tls",
         "charset"      : "UTF-8",
-        "email"        : "hudson19962009@gmail.com",
+        "email"        : "hudticia@icloud.com",
         "name"         : "Ecobox"
     },
 

@@ -333,8 +333,6 @@ class FormController extends ControllerBase
     $this->mail->functions->addAddress($this->configuration->mail->email,  $this->configuration->mail->name);
     $this->mail->functions->Subject = "Formulario Cadastrado No Site";
 
-    $this->mail->functions->Body = $msg;
-
     $this->mail->functions->Body = $ct;
 
     $this->mail->functions->send()

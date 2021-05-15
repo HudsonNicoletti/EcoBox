@@ -28,6 +28,13 @@ $router->add("/blog/{slug:[a-zA-Z0-9\_\-]+}", [
   'action'     => 'blogpost'
 ]);
 
+$router->add("/instagram/{slug:[a-zA-Z0-9\_\-]+}", [
+  "namespace"  => "Website\Controllers",
+  "module"     => "Website",
+  'controller' => 'index',
+  'action'     => 'InstagramViewImage'
+]);
+
 $router->add("/admin", [
   "namespace"  => "Website\Controllers",
   "module"     => "Website",
