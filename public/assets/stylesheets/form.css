@@ -210,6 +210,17 @@ section.form-selection form.pf .inputs {
   flex-wrap: wrap;
 }
 
+@media only screen and (max-width: 767px)
+{
+  section.form-selection form.pf .inputs {
+    flex-direction: column;
+  }
+
+  section.form-selection form.pf .inputs .item {
+    width: calc(100% - 30px);
+  } 
+}
+
 section.form-selection form.pf .inputs .item  {
   display: flex;
   align-items: center;
