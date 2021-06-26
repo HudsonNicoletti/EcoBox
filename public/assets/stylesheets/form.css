@@ -37,6 +37,33 @@ section.form-selection .wrapper {
   padding: 30px 0;
 }
 
+@media only screen and (max-width: 767px)
+{
+  section.form-selection .wrapper {
+    width: 95% !important;
+  }
+
+  section.form-selection .wrapper h1 {
+    font-size: 40px !important;
+    margin: 15px 15px !important;
+  }
+
+  section.form-selection .wrapper small {
+    margin: 15px 15px !important;
+    line-height: 20px !important;
+    text-align: center
+  }
+
+  section.form-selection .wrapper form {
+    flex-direction: column !important;
+  }
+
+  section.form-selection .wrapper form > div{
+    flex-direction: column !important;
+    padding: 15px 0px;
+  }
+}
+
 section.form-selection .page_progress {
   margin-top: 80px;
   width: 70%;
@@ -213,11 +240,11 @@ section.form-selection form.pf .inputs {
 @media only screen and (max-width: 767px)
 {
   section.form-selection form.pf .inputs {
-    flex-direction: column;
+    flex-direction: column !important;
   }
 
   section.form-selection form.pf .inputs .item {
-    width: calc(100% - 30px);
+    width: calc(100% - 30px) !important;
   } 
 }
 

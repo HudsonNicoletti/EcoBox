@@ -14,9 +14,15 @@
 }
 
 @font-face {
-  font-family: "Elsie";
-  src: url("../fonts/Elsie-Regular.ttf");
+  font-family: "Rocko";
+  src: url("../fonts/RockoFLF.ttf");
   font-weight: normal;
+}
+
+@font-face {
+  font-family: "Rocko";
+  src: url("../fonts/RockoFLF-Bold.ttf");
+  font-weight: bold;
 }
 
 @font-face {
@@ -210,7 +216,7 @@ section.index > .hero {
   width: 75vw;
 }
 section.index > .hero h1 {
-  font-family: "Elsie";
+  font-family: "Rocko";
   font-size: 100px;
   color: #ffffff;
   line-height: 100px;
@@ -471,7 +477,7 @@ section.installation {
 }
 
 section.installation h1 {
-  font-family: "Elsie";
+  font-family: "Rocko";
   font-size: 46px;
   color: #ffffff;
   margin: 0px;
@@ -708,7 +714,7 @@ section.clients {
 }
 
 section.clients h1 {
-  font-family: "Elsie";
+  font-family: "Rocko";
   font-size: 46px;
   color: #5c5c5c;
   margin: 0px;
@@ -851,7 +857,7 @@ section.clients .client span.company {
   background-color: #294256;
   padding: 15px 15px 5px 15px;
   color: #ffffff;
-  font-family: "Elsie";
+  font-family: "Rocko";
   font-size: 30px;
   font-weight: 100;
   line-height: 58px;
@@ -1261,7 +1267,7 @@ section.contact {
 }
 
 section.contact h1 {
-  font-family: "Elsie";
+  font-family: "Rocko";
   font-size: 46px;
   line-height:30px;
   color: #ffffff;
